@@ -21,8 +21,10 @@ const PAGES = [
 function pageHtml(file, page, title) {
   const body = SiteRender.renderPage(content, page);
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("portfolio-theme")==="dark"?"dark":"light")}catch(e){}</script>
+<meta name="theme-color" content="#F8F7FF">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
