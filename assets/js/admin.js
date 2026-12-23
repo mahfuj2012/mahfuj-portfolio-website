@@ -237,6 +237,7 @@
   /* ---------- sections ---------- */
   var SECTIONS = [
     ["dashboard", "Dashboard"], ["home", "Home Page"], ["work", "My Work"], ["services", "Services"],
+    ["visibility", "Visibility (Hide/Show)"],
     ["about", "About Me"], ["testimonials", "Testimonials"], ["social", "Reviews & Comments"], ["contact", "Contact Information"],
     ["inbox", "Inbox"], ["media", "Images / Media"], ["theme", "Theme / Colors"],
     ["settings", "Website Settings"], ["account", "Admin Account"]
@@ -424,7 +425,8 @@
     shell(head("Services", "These fill the Services page, Home cards, footer list and Contact dropdown from one list. Keep slugs stable — Get Started links use them.") +
       '<div class="row-btns" style="margin-bottom:1.2rem"><button class="btn btn-primary btn-sm" id="addSvc" type="button">+ Add Service</button></div>' +
       list.map(function (s, i) {
-        return '<div class="item">' + itemHead((s.flagship ? "★ Flagship — " : "") + (s.name || "Untitled service"), i, list.length) +
+        return '<div class="item">' + itemHead((s.published === false ? "🚫 HIDDEN — " : "👁 ") + (s.flagship ? "★ Flagship — " : "") + (s.name || "Untitled service"), i, list.length) +
+          check("👁 Show this service publicly — uncheck to HIDE it (public will not see it anywhere; only you see/edit it here in Admin)", "s-pub-" + i, s.published !== false) +
           f("Service name", "s-name-" + i, s.name) +
           '<div class="grid3">' + sel("Group tag", "s-group-" + i, s.group, ["CREATE", "PROMOTE", "BRAND & BUILD"]) +
           sel("Filter group", "s-filter-" + i, s.filter, [["photo", "Photo"], ["video", "Video"], ["ecommerce", "E-commerce"], ["social", "Social"], ["brand", "Brand"], ["web", "Web"]]) +
@@ -434,7 +436,7 @@
           f("Deliverable chips (comma separated)", "s-chips-" + i, (s.chips || []).join(", ")) +
           '<div class="grid2">' + f("Footer note", "s-note-" + i, s.footerNote) + f("Slug (keep stable)", "s-slug-" + i, s.slug) + "</div>" +
           imgField("Service visual image (optional — shown on the card)", "s-visualImage-" + i, s.visualImage) +
-          ta("Pricing packages (JSON — name, price, note, features, popular; leave [] for none)", "s-packages-" + i, JSON.stringify(s.packages || [], null, 1), true) +
+          ta("💰 Pricing packages — edit name, PRICE, note, features here (JSON; leave [] for no packages)", "s-packages-" + i, JSON.stringify(s.packages || [], null, 1), true) +
           check("Flagship wide card", "s-flag-" + i, s.flagship) +
           sel("Flagship card visual", "s-visual-" + i, s.visual || "", [["", "None"], ["beforeafter", "Before/After slider"], ["video", "Video preview"]]) + "</div>";
       }).join("") + saveBar());
@@ -445,6 +447,7 @@
         s.included = lineArr("s-included-" + i);
         s.chips = val("s-chips-" + i).split(",").map(function (x) { return x.trim(); }).filter(Boolean);
         s.footerNote = val("s-note-" + i); s.slug = val("s-slug-" + i) || s.slug;
+        s.published = checked("s-pub-" + i);
         s.flagship = checked("s-flag-" + i); s.visual = val("s-visual-" + i);
         s.visualImage = val("s-visualImage-" + i);
         try { s.packages = JSON.parse(val("s-packages-" + i) || "[]"); }
@@ -456,8 +459,66 @@
     bindSave(collect);
     document.getElementById("addSvc").addEventListener("click", function () {
       collect();
-      list.push({ slug: "service-" + Date.now().toString(36), name: "", group: "CREATE", filter: "photo", icon: "camera", flagship: false, visual: "", description: "", included: [], chips: [], footerNote: "Pricing on request" });
+      list.push({ slug: "service-" + Date.now().toString(36), name: "", group: "CREATE", filter: "photo", icon: "camera", flagship: false, published: true, visual: "", description: "", included: [], chips: [], footerNote: "Pricing on request" });
       renderServices();
+    });
+  }
+
+  var VIS_SECTIONS = [
+    ["hero", "Home — Hero (photo, name, intro, social icons)"],
+    ["stats", "Home — Stats strip (7 categories, 117+ concepts…)"],
+    ["homeServices", "Home — Services section (all service cards on Home)"],
+    ["featuredWork", "Home — Featured work section"],
+    ["homeAbout", "Home — About Me section"],
+    ["toolkit", "Home — Toolkit section"],
+    ["marquee", "Home — Scrolling marquee strip"],
+    ["homeTestimonials", "Home — Client feedback slider"],
+    ["servicesSteps", "Services page — 4 steps strip"],
+    ["servicesList", "Services page — All service cards + packages"],
+    ["liveWebsites", "Services page — Live websites section (OrchaFresh / OK Courier / BT Courier)"],
+    ["workGrid", "My Work page — Design/website grid"],
+    ["testimonialsList", "Testimonials page — Client reviews list"],
+    ["publicReviews", "Testimonials page — Public rating + review form"],
+    ["cta", "All pages — Bottom 'Start a Project' banner"]
+  ];
+  function ensureVisibility() {
+    if (!content.settings.visibility || typeof content.settings.visibility !== "object") content.settings.visibility = {};
+    if (!content.settings.visibility.groups || typeof content.settings.visibility.groups !== "object") content.settings.visibility.groups = {};
+    return content.settings.visibility;
+  }
+  function renderVisibility() {
+    var v = ensureVisibility();
+    var groups = ["CREATE", "PROMOTE", "BRAND & BUILD"];
+    function priceSummary(svc) {
+      if (svc.packages && svc.packages.length) return svc.packages.map(function (pk) { return pk.name + " " + pk.price; }).join(" · ");
+      return svc.footerNote || "Pricing on request";
+    }
+    shell(head("Visibility (Hide/Show)", "Tick = public can see it. Untick = completely hidden from the public website (Home, Services, footer, contact dropdown — everywhere), but it stays here in your Admin Panel, fully editable, and you can show it again anytime. Nothing is deleted. Press Save Changes and it is live instantly.") +
+      '<div class="panel"><h2>Page sections — whole section on/off</h2>' +
+      VIS_SECTIONS.map(function (row) {
+        return check(row[1], "vis-" + row[0], v[row[0]] !== false);
+      }).join("") + "</div>" +
+      '<div class="panel"><h2>Service groups — whole group on/off</h2>' +
+      '<p class="sub">Example: untick BRAND &amp; BUILD to hide Logo + UI/UX + Website services together, or keep the group on and hide single services below.</p>' +
+      groups.map(function (g, i) {
+        var names = content.services.filter(function (svc) { return svc.group === g; }).map(function (svc) { return svc.name; }).join(", ");
+        return check(g + " — " + names, "vis-group-" + i, v.groups[g] !== false);
+      }).join("") + "</div>" +
+      '<div class="panel"><h2>Individual services — one by one on/off</h2>' +
+      '<p class="sub">Hide any single service (poster, product design, UI/UX, website…) without touching the others. To edit its price, description, packages or anything else, open the Services menu — every field is editable there, hidden or not.</p>' +
+      content.services.map(function (svc, i) {
+        return check((svc.published === false ? "🚫 " : "👁 ") + svc.name + "  [" + svc.group + "]  —  " + priceSummary(svc), "vis-svc-" + i, svc.published !== false);
+      }).join("") + "</div>" +
+      '<div class="panel"><h2>Individual designs / websites — one by one on/off</h2>' +
+      '<p class="sub">Same as the Published tick in My Work. Hidden designs also disappear from Home featured work and the live-websites section.</p>' +
+      content.work.map(function (w, i) {
+        return check((w.published ? "👁 " : "🚫 ") + (w.title || "Untitled"), "vis-work-" + i, !!w.published);
+      }).join("") + "</div>" + saveBar());
+    bindSave(function () {
+      VIS_SECTIONS.forEach(function (row) { v[row[0]] = checked("vis-" + row[0]); });
+      groups.forEach(function (g, i) { v.groups[g] = checked("vis-group-" + i); });
+      content.services.forEach(function (svc, i) { svc.published = checked("vis-svc-" + i); });
+      content.work.forEach(function (w, i) { w.published = checked("vis-work-" + i); });
     });
   }
 
@@ -817,7 +878,7 @@
 
   function render() {
     applyTheme();
-    ({ dashboard: renderDashboard, home: renderHome, work: renderWork, services: renderServices,
+    ({ dashboard: renderDashboard, home: renderHome, work: renderWork, services: renderServices, visibility: renderVisibility,
        about: renderAbout, testimonials: renderTestimonials, social: renderSocial, contact: renderContact, inbox: renderInbox,
        media: renderMedia, theme: renderTheme, settings: renderSettings, account: renderAccount }[section] || renderDashboard)();
   }

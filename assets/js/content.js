@@ -14,7 +14,15 @@
       siteTitle: "Mahfuj Ahmed — Graphic Designer | AI Product Visuals & Social Media Advertising",
       metaDescription: "AI product photography, product videos, e-commerce visuals and social media advertising by Mahfuj Ahmed, graphic designer based in Dhaka, Bangladesh, working worldwide.",
       footerSummary: "AI-driven product visuals and social media advertising for brands and online sellers worldwide.",
-      portrait: "assets/img/portrait.jpg"
+      portrait: "assets/img/portrait.jpg",
+      /* Admin > Visibility (Hide/Show): false = hidden from public, still editable in Admin */
+      visibility: {
+        hero: true, stats: true, homeServices: true, featuredWork: true, homeAbout: true,
+        toolkit: true, marquee: true, homeTestimonials: true,
+        servicesSteps: true, servicesList: true, liveWebsites: true,
+        workGrid: true, testimonialsList: true, publicReviews: true, cta: true,
+        groups: { "CREATE": true, "PROMOTE": true, "BRAND & BUILD": true }
+      }
     },
     theme: { bg: "#F8F7FF", accent1: "#7C3AED", accent2: "#06B6D4", text: "#141126" },
     contact: {

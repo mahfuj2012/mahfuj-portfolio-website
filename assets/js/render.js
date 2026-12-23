@@ -8,6 +8,20 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* Visibility: Admin > Visibility (Hide/Show). Missing key = visible.
+     A hidden section/service is not rendered for the public at all;
+     it stays fully editable inside the Admin Panel. */
+  function vis(c, key) {
+    var v = c && c.settings && c.settings.visibility;
+    return !v || v[key] !== false;
+  }
+  function groupVis(c, group) {
+    var v = c && c.settings && c.settings.visibility;
+    return !v || !v.groups || v.groups[group] !== false;
+  }
+  function visibleServices(c) {
+    return (c.services || []).filter(function (s) { return s.published !== false && groupVis(c, s.group); });
+  }
   function accentize(text, accent) {
     text = String(text || ""); accent = String(accent || "");
     if (accent && text.indexOf(accent) !== -1) {
@@ -70,7 +84,7 @@
       '<a class="btn btn-primary btn-sm nav-cta" href="contact.html">Hire Me</a></nav></div></header>';
   }
   function footer(c) {
-    var svc = c.services.map(function (s) { return '<li><a href="services.html">' + esc(s.name) + "</a></li>"; }).join("");
+    var svc = visibleServices(c).map(function (s) { return '<li><a href="services.html">' + esc(s.name) + "</a></li>"; }).join("");
     return '<footer class="site"><div class="wrap"><div class="foot-grid">' +
       '<div><a class="brand" href="index.html"><span class="logo">' + (c.settings.logoImage ? '<img src="' + esc(c.settings.logoImage) + '" alt="">' : esc(c.settings.logoInitials || "M")) + "</span>" + esc(c.settings.brandName) + "</a>" +
       "<p style=\"margin-top:1rem\">" + esc(c.settings.footerSummary) + '</p><div class="socials" style="margin-top:1.2rem">' + socials(c) + "</div></div>" +
@@ -85,6 +99,7 @@
       "</div></footer>";
   }
   function cta(c, h, accent, text, secondary) {
+    if (!vis(c, "cta")) return "";
     return '<section class="wrap"><div class="cta reveal"><h2>' + accentize(h, accent) + "</h2><p>" + esc(text) + '</p><div class="row">' +
       '<a class="btn btn-primary magnetic" href="contact.html">Start a Project</a>' + (secondary || "") + "</div></div></section>";
   }
@@ -133,13 +148,18 @@
       "<h3>" + esc(s.name) + "</h3><p>" + esc(s.description) + "</p>" + priceLine + list + chips + packages + foot + "</article>";
   }
   function servicesBlock(c, full) {
-    var flag = c.services.filter(function (s) { return s.flagship; });
-    var rest = c.services.filter(function (s) { return !s.flagship; });
-    var filters = [["all", "All"], ["photo", "Photo"], ["video", "Video"], ["ecommerce", "E-commerce"], ["social", "Social"], ["brand", "Brand"], ["web", "Web"]];
+    var visible = visibleServices(c);
+    if (!visible.length) return '<div class="empty reveal"><h3>Services are being updated.</h3><p>Message me with what you need and I will reply with the best option and a clear quote.</p><a class="btn btn-primary" href="contact.html">Start a Project</a></div>';
+    var flag = visible.filter(function (s) { return s.flagship; });
+    var rest = visible.filter(function (s) { return !s.flagship; });
+    var allFilters = [["all", "All"], ["photo", "Photo"], ["video", "Video"], ["ecommerce", "E-commerce"], ["social", "Social"], ["brand", "Brand"], ["web", "Web"]];
+    var filters = allFilters.filter(function (f) {
+      return f[0] === "all" || visible.some(function (s) { return s.filter === f[0]; });
+    });
     return '<div class="filters" data-filters>' + filters.map(function (f, i) {
       return '<button type="button" data-f="' + f[0] + '"' + (i === 0 ? ' class="active"' : "") + ">" + f[1] + "</button>";
     }).join("") + "</div>" +
-      '<div class="flag-grid">' + flag.map(function (s) { return serviceCard(c, s, full); }).join("") + "</div>" +
+      (flag.length ? '<div class="flag-grid">' + flag.map(function (s) { return serviceCard(c, s, full); }).join("") + "</div>" : "") +
       '<div class="svc-grid">' + rest.map(function (s) { return serviceCard(c, s, full); }).join("") + "</div>";
   }
   function workCard(w, i) {
@@ -181,6 +201,7 @@
   }
 
   function liveWebsites(c) {
+    if (!vis(c, "liveWebsites")) return "";
     var pub = publishedWork(c);
     var sites = pub.filter(function (w) { return w.link; });
     if (!sites.length) return "";
@@ -190,7 +211,8 @@
       '<div class="work-grid">' + sites.map(function (w) { return workCard(w, pub.indexOf(w)); }).join("") + "</div></section>";
   }
   function reviewSection(c) {
-    var opts = c.services.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; }).join("");
+    if (!vis(c, "publicReviews")) return "";
+    var opts = visibleServices(c).map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; }).join("");
     return '<section class="wrap sec" id="leaveReview"><div class="sec-head reveal"><span class="eyebrow">Public Reviews</span>' +
       '<h2>Rate my work, <span class="grad-text">leave a review</span></h2>' +
       "<p>Worked with me, or just explored my designs and live websites? Your honest rating and review help the next client decide — and help me improve. Reviews appear here instantly and are counted in my dashboard.</p></div>" +
@@ -220,7 +242,7 @@
       var testi = c.testimonials.filter(function (t) { return t.published; });
       var marqueeItems = c.home.marquee.concat(c.home.marquee).map(function (m) { return "<span>" + esc(m) + " <b>✦</b></span>"; }).join("");
       var mini1 = feat[1] || feat[0], mini2 = feat[2] || feat[0];
-      return '<section class="wrap hero creative-hero" data-hero><span class="hero-glow" aria-hidden="true"></span><span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span><span class="hero-blob b3" aria-hidden="true"></span>' +
+      return (vis(c, "hero") ? '<section class="wrap hero creative-hero" data-hero><span class="hero-glow" aria-hidden="true"></span><span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span><span class="hero-blob b3" aria-hidden="true"></span>' +
         '<span class="sparkle sp1" aria-hidden="true">✦</span><span class="sparkle sp2" aria-hidden="true">✧</span><span class="sparkle sp3" aria-hidden="true">✦</span><span class="sparkle sp4" aria-hidden="true">●</span><span class="sparkle sp5" aria-hidden="true">✧</span><span class="sparkle sp6" aria-hidden="true">✦</span>' +
         '<div class="hero-grid"><div class="hero-copy">' +
         '<span class="pill"><span class="dot"></span>' + esc(c.contact.availability) + "</span>" +
@@ -242,26 +264,26 @@
         '<span class="spin-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="badgeCircle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#badgeCircle">GRAPHIC DESIGNER • AI VISUALS • SOCIAL ADS • </textPath></text></svg><b>✦</b></span>' +
         '<div class="float-card one"><b>' + esc(c.home.floatCard1Value) + "</b><small>" + esc(c.home.floatCard1Label) + "</small></div>" +
         '<div class="float-card two"><b>' + esc(c.home.floatCard2Value) + "</b><small>" + esc(c.home.floatCard2Label) + "</small></div></div></div>" +
-        '<div class="scroll-hint"><span>Scroll ↓</span></div></section>' +
-        (c.home.statsOn ? '<section class="wrap"><div class="stats reveal">' + c.home.stats.map(function (s) {
+        '<div class="scroll-hint"><span>Scroll ↓</span></div></section>' : "") +
+        (c.home.statsOn && vis(c, "stats") ? '<section class="wrap"><div class="stats reveal">' + c.home.stats.map(function (s) {
           return '<div class="stat"><b data-count="' + esc(s.value) + '">' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
         }).join("") + "</div></section>" : "") +
-        '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">' + esc(c.home.servicesEyebrow) + "</span><h2>" + accentize(c.home.servicesHeading, c.home.servicesHeadingAccent) + "</h2><p>" + esc(c.home.servicesIntro) + "</p></div>" +
-        servicesBlock(c, false) + "</section>" +
-        '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">' + esc(c.home.featuredEyebrow) + "</span><h2>" + accentize(c.home.featuredHeading, c.home.featuredHeadingAccent) + "</h2></div>" +
+        (vis(c, "homeServices") ? '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">' + esc(c.home.servicesEyebrow) + "</span><h2>" + accentize(c.home.servicesHeading, c.home.servicesHeadingAccent) + "</h2><p>" + esc(c.home.servicesIntro) + "</p></div>" +
+        servicesBlock(c, false) + "</section>" : "") +
+        (vis(c, "featuredWork") ? '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">' + esc(c.home.featuredEyebrow) + "</span><h2>" + accentize(c.home.featuredHeading, c.home.featuredHeadingAccent) + "</h2></div>" +
         (feat.length ? '<div class="work-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + feat.map(function (w) { return workCard(w, pub.indexOf(w)); }).join("") + "</div>"
           : '<div class="empty reveal"><h3>New work is being prepared.</h3><p>Fresh pieces are on the way — start a project and yours could be featured here.</p><a class="btn btn-primary" href="contact.html">Start a Project</a></div>') +
-        '<div style="text-align:center;margin-top:2.2rem"><a class="btn btn-ghost magnetic" href="work.html">View Full Portfolio</a></div></section>' +
-        '<section class="wrap sec"><div class="split"><div class="about-photo reveal"><img src="' + esc(c.settings.portrait) + '" alt="' + esc(c.contact.name) + '">' +
+        '<div style="text-align:center;margin-top:2.2rem"><a class="btn btn-ghost magnetic" href="work.html">View Full Portfolio</a></div></section>' : "") +
+        (vis(c, "homeAbout") ? '<section class="wrap sec"><div class="split"><div class="about-photo reveal"><img src="' + esc(c.settings.portrait) + '" alt="' + esc(c.contact.name) + '">' +
         '<div class="about-badge"><b>' + esc(c.home.aboutBadgeValue) + "</b><small>" + esc(c.home.aboutBadgeLabel) + "</small></div></div>" +
         '<div class="reveal"><span class="eyebrow">About Me</span><h2>' + accentize(c.home.aboutHeading, c.home.aboutHeadingAccent) + "</h2>" +
         "<p>" + esc(c.home.aboutPara1) + "</p><p>" + esc(c.home.aboutPara2) + "</p>" +
         '<ul class="ticks">' + c.home.aboutBullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-        '<a class="btn btn-primary magnetic" href="about.html">Learn More About Me</a></div></div></section>' +
-        '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">Toolkit</span><h2>' + esc(c.home.toolsHeading) + '</h2></div><div class="tool-chips reveal">' +
-        c.home.tools.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></section>" +
-        '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + marqueeItems + "</div></div>" +
-        (c.home.testimonialsOn && testi.length ? '<section class="wrap sec"><div class="sec-head reveal" style="margin-inline:auto;text-align:center"><span class="eyebrow">Client Feedback</span><h2>What clients <span class="grad-text">say</span></h2></div>' +
+        '<a class="btn btn-primary magnetic" href="about.html">Learn More About Me</a></div></div></section>' : "") +
+        (vis(c, "toolkit") ? '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">Toolkit</span><h2>' + esc(c.home.toolsHeading) + '</h2></div><div class="tool-chips reveal">' +
+        c.home.tools.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></section>" : "") +
+        (vis(c, "marquee") ? '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + marqueeItems + "</div></div>" : "") +
+        (c.home.testimonialsOn && vis(c, "homeTestimonials") && testi.length ? '<section class="wrap sec"><div class="sec-head reveal" style="margin-inline:auto;text-align:center"><span class="eyebrow">Client Feedback</span><h2>What clients <span class="grad-text">say</span></h2></div>' +
           '<div class="slider" data-slider>' + testi.map(function (t, i) {
             return '<div class="slide' + (i === 0 ? " on" : "") + '"><div class="stars">' + stars(t.stars) + '</div><blockquote style="font-family:var(--font-h);font-size:1.35rem;margin:1rem 0 1.4rem">“' + esc(t.text) + '”</blockquote><div style="display:flex;justify-content:center">' + personLine(t) + "</div></div>";
           }).join("") + '<div class="dots">' + testi.map(function (_, i) { return '<button type="button" data-slide="' + i + '"' + (i === 0 ? ' class="on"' : "") + ' aria-label="Review ' + (i + 1) + '"></button>'; }).join("") + "</div></div></section>" : "") +
@@ -270,11 +292,11 @@
     services: function (c) {
       return pageHead("Services", "What I Do", 'Services built to<br><span class="grad-text">sell your product</span>',
         "Send me one clear photo of your product and I will turn it into premium visuals — posters, videos, listing images and full campaigns — using AI generation guided by real design craft. Websites and UI/UX are designed & built with AI vibe coding, directed and polished by me. Every design is delivered with a Before/After comparison, so you can see exactly what changed, and the final files arrive ready to post, list or advertise. " + c.contact.locationLine + ".") +
-        '<section class="wrap"><div class="steps reveal">' +
+        (vis(c, "servicesSteps") ? '<section class="wrap"><div class="steps reveal">' +
         ["Send your product photo", "Concept & design", "Review & revision", "Final files + Before/After"].map(function (s, i) {
           return '<div class="step"><b>0' + (i + 1) + "</b>" + esc(s) + "</div>";
-        }).join("") + "</div></section>" +
-        '<section class="wrap sec">' + servicesBlock(c, true) + "</section>" +
+        }).join("") + "</div></section>" : "") +
+        (vis(c, "servicesList") ? '<section class="wrap sec">' + servicesBlock(c, true) + "</section>" : "") +
         liveWebsites(c) +
         cta(c, "Have a product that deserves better visuals?", "better visuals?",
           "Send me your product photo and tell me where you sell — I will reply with the best service and a clear quote.", ctaSecondary(c));
@@ -283,10 +305,10 @@
       var pub = publishedWork(c);
       return pageHead("My Work", "Selected Work", 'Work that makes products<br><span class="grad-text">impossible to ignore</span>',
         "Every piece here started as an ordinary product photo. I rebuild it with AI generation guided by real design craft — typography, composition and colour — into posters, listing images, videos and campaigns made to sell. The live websites below were designed & built with AI vibe coding, human-directed and polished. Open any piece to see it full-size; where a Before image is included, drag the slider to compare.") +
-        '<section class="wrap sec">' +
+        (vis(c, "workGrid") ? '<section class="wrap sec">' +
         (pub.length ? '<div class="work-grid">' + pub.map(function (w, i) { return workCard(w, i); }).join("") + "</div>"
           : '<div class="empty reveal"><div class="q">✦</div><h3>New work is being prepared.</h3><p>Fresh pieces are on the way. Start a project and your product could be the first one featured here.</p><a class="btn btn-primary" href="contact.html">Start a Project</a></div>') +
-        "</section>" +
+        "</section>" : "") +
         cta(c, "Want your product to look like this?", "like this?",
           "Send me your product photo and tell me where you sell — I will reply with the best service and a clear quote.", ctaSecondary(c));
     },
@@ -322,12 +344,12 @@
       }
       return pageHead("Testimonials", "Client Feedback", 'What clients say<br><span class="grad-text">about working with me</span>',
         "I am building my client list around one promise: your product stays true to the original, every design arrives with a Before/After comparison, and you always know exactly what you are approving. Feedback from real projects is published here as it comes in — with each client's permission.") +
-        body + reviewSection(c) +
+        (vis(c, "testimonialsList") ? body : "") + reviewSection(c) +
         cta(c, "Have a product that deserves better visuals?", "better visuals?",
           "Send me your product photo and tell me where you sell — I will reply with the best service and a clear quote.", ctaSecondary(c));
     },
     contact: function (c) {
-      var opts = c.services.map(function (s) { return '<option value="' + esc(s.slug) + '">' + esc(s.name) + "</option>"; }).join("") +
+      var opts = visibleServices(c).map(function (s) { return '<option value="' + esc(s.slug) + '">' + esc(s.name) + "</option>"; }).join("") +
         '<option value="not-sure">Not sure yet — advise me</option>';
       function field(id, label, inner, err) {
         return '<div class="field" data-field="' + id + '"><label for="' + id + '">' + label + "</label>" + inner + '<p class="err">' + err + "</p></div>";
