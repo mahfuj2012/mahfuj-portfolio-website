@@ -105,6 +105,24 @@
       });
     }
 
+    // hero animation: cursor glow + layered parallax (desktop pointer only)
+    var hero = document.querySelector("[data-hero]");
+    if (hero && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        hero.style.setProperty("--px", x.toFixed(3));
+        hero.style.setProperty("--py", y.toFixed(3));
+        hero.style.setProperty("--gx", (e.clientX - r.left) + "px");
+        hero.style.setProperty("--gy", (e.clientY - r.top) + "px");
+      });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--px", "0");
+        hero.style.setProperty("--py", "0");
+      });
+    }
+
     // rotating specialities
     var rot = document.querySelector("[data-rotator]");
     if (rot) {

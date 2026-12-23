@@ -169,7 +169,8 @@
       var testi = c.testimonials.filter(function (t) { return t.published; });
       var marqueeItems = c.home.marquee.concat(c.home.marquee).map(function (m) { return "<span>" + esc(m) + " <b>✦</b></span>"; }).join("");
       var mini1 = feat[1] || feat[0], mini2 = feat[2] || feat[0];
-      return '<section class="wrap hero creative-hero"><span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span><span class="hero-blob b3" aria-hidden="true"></span>' +
+      return '<section class="wrap hero creative-hero" data-hero><span class="hero-glow" aria-hidden="true"></span><span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span><span class="hero-blob b3" aria-hidden="true"></span>' +
+        '<span class="sparkle sp1" aria-hidden="true">✦</span><span class="sparkle sp2" aria-hidden="true">✧</span><span class="sparkle sp3" aria-hidden="true">✦</span><span class="sparkle sp4" aria-hidden="true">●</span><span class="sparkle sp5" aria-hidden="true">✧</span><span class="sparkle sp6" aria-hidden="true">✦</span>' +
         '<div class="hero-grid"><div class="hero-copy">' +
         '<span class="pill"><span class="dot"></span>' + esc(c.contact.availability) + "</span>" +
         '<p class="hero-hello">Hello, I\'m</p>' +
