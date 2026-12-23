@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
   var CONTENT = {
-    version: 1,
+    version: 2,
     settings: {
       brandName: "Mahfuj Ahmed",
       logoInitials: "MA",
@@ -130,16 +130,30 @@
         description: "A mark and visual system your brand can grow with.",
         included: ["Logo design & variations", "Colour & typography system", "Brand guideline mini-kit", "Social profile kit (avatar, cover, highlight icons)", "Vector source files"],
         chips: ["Logo", "Brand Kit", "Guidelines"], footerNote: "Pricing on request" },
-      { slug: "ui-ux-design", name: "UI/UX Design", group: "BRAND & BUILD", filter: "web", icon: "layout", flagship: false, visual: "",
-        description: "Clean, modern interfaces that feel premium and are easy to use.",
-        included: ["Website & landing page UI", "Mobile app UI screens", "Design systems & components", "Clickable prototypes", "Developer-ready handoff"],
-        chips: ["Web UI", "App UI", "Prototypes"], footerNote: "Pricing on request" },
-      { slug: "ai-full-stack-website", name: "AI-Driven Full-Stack Website Design", group: "BRAND & BUILD", filter: "web", icon: "code", flagship: false, visual: "",
-        description: "A complete professional website, designed and built end to end with an AI-accelerated workflow.",
-        included: ["Business, portfolio & e-commerce websites", "Admin panel / CMS — edit everything without code", "Fully responsive build", "Deployment & handover (Vercel / GitHub)", "Basic SEO setup"],
-        chips: ["Websites", "Admin Panel", "E-commerce"], footerNote: "Pricing on request" }
+      { slug: "ui-ux-design", name: "UI/UX Design", group: "BRAND & BUILD", filter: "web", icon: "layout", flagship: false, visual: "", visualImage: "assets/img/service-uiux.webp",
+        description: "Clean, modern interfaces that feel premium and are easy to use — designed around your customer, from first click to checkout. See my live work below: OrchaFresh, OK Courier, BT Courier and this portfolio.",
+        included: ["Website & landing page UI", "Mobile app UI screens", "Responsive desktop + mobile design", "Design systems & components", "Clickable prototypes", "Developer-ready handoff"],
+        chips: ["Web UI", "App UI", "Prototypes"], footerNote: "Packages from $49 · Custom quote available",
+        packages: [
+          { name: "Landing UI", price: "$49", note: "starting price", features: ["1 landing page design", "Desktop + mobile layout", "2 revision rounds", "Delivery in 3 days"], popular: false },
+          { name: "Business Website UI", price: "$149", note: "starting price", features: ["Up to 6 page designs", "Desktop + mobile layout", "Colour & type system", "3 revision rounds", "Delivery in 5–7 days"], popular: true },
+          { name: "App / Dashboard UI", price: "$249", note: "starting price", features: ["Up to 12 app screens", "Clickable prototype", "Component design system", "Developer-ready handoff", "Delivery in 7–10 days"], popular: false }
+        ] },
+      { slug: "ai-full-stack-website", name: "AI-Driven Full-Stack Website Design", group: "BRAND & BUILD", filter: "web", icon: "code", flagship: false, visual: "", visualImage: "assets/img/service-website.webp",
+        description: "A complete professional website, designed and built end to end with an AI-accelerated workflow — like the live OrchaFresh, OK Courier and BT Courier websites in my work below. Open them and judge the quality yourself.",
+        included: ["Business, portfolio & e-commerce websites", "Admin panel / CMS — edit everything without code", "Contact form, inbox, reviews & comments", "Fully responsive build", "Deployment & handover (Vercel / GitHub)", "Basic SEO setup"],
+        chips: ["Websites", "Admin Panel", "E-commerce"], footerNote: "Packages from $199 · Custom quote available",
+        packages: [
+          { name: "Starter Website", price: "$199", note: "starting price", features: ["Up to 5 pages", "Mobile-friendly design", "Contact form + WhatsApp button", "Basic SEO setup", "Delivery in 5–7 days"], popular: false },
+          { name: "Business Website", price: "$399", note: "starting price", features: ["Up to 10 pages", "Admin panel — edit without code", "Enquiry inbox + reviews system", "Deployment & handover", "Delivery in 7–12 days"], popular: true },
+          { name: "E-commerce / Advanced", price: "$699", note: "starting price", features: ["Product catalogue / booking flow", "Admin dashboard & order inbox", "Payment-ready checkout setup", "Training + 14 days support", "Delivery in 12–18 days"], popular: false }
+        ] }
     ],
     work: [
+      { id: "site-orchafresh", title: "OrchaFresh Global Trade — Export Website", description: "Live fresh-produce export website I designed and built end to end: product catalogue, quotation flow, documents, gallery and WhatsApp enquiry — desktop and mobile. Tap Visit Live Website and explore it yourself.", image: "assets/img/site-orchafresh.webp", beforeImage: "", video: "", link: "https://orchafreshglobaltrade.vercel.app/", serviceTag: "AI-Driven Full-Stack Website Design", showTag: true, concept: false, published: true, featured: true },
+      { id: "site-okcourier", title: "OK Courier & Logistics — Courier Website", description: "Live courier company website with parcel tracking UI, booking, published pricing, branch network, merchant section and an admin panel behind it. Designed and built by me — visit it live to see the full experience.", image: "assets/img/site-okcourier.webp", beforeImage: "", video: "", link: "https://okcourier.netlify.app/", serviceTag: "AI-Driven Full-Stack Website Design", showTag: true, concept: false, published: true, featured: true },
+      { id: "site-btcourier", title: "BT Courier International — UI/UX Design", description: "International courier website UI: bold hero, service cards, worldwide coverage, 60-second quote flow and WhatsApp-first contact. Clean, fast and built to turn visitors into shipment enquiries.", image: "assets/img/site-btcourier.webp", beforeImage: "", video: "", link: "https://btcourierinternationalservice.lovable.app/", serviceTag: "UI/UX Design", showTag: true, concept: false, published: true, featured: false },
+      { id: "site-mahfujvisuals", title: "Mahfuj Visuals — Portfolio Website & Admin", description: "This very portfolio: light/dark themes, animated hero, services with packages, work viewer with comments, public reviews with ratings, contact inbox and a full admin panel — designed and built by me, no page builder.", image: "assets/img/site-mahfujvisuals.webp", beforeImage: "", video: "", link: "https://mahfujvisuals.vercel.app/", serviceTag: "UI/UX Design", showTag: true, concept: false, published: true, featured: false },
       { id: "work-001", title: "Skincare Product Poster — Concept", description: "A plain product photo rebuilt as a premium advertising poster with water, light and bold typography. Drag the slider in the viewer to compare Before and After.", image: "assets/img/work-nivea.webp", beforeImage: "assets/img/work-nivea-before.png", video: "", serviceTag: "AI Product Photography", showTag: false, concept: true, published: true, featured: true },
       { id: "work-002", title: "Beverage Ad Creative — Concept", description: "A refreshing campaign visual built around colour, splash and one strong headline.", image: "assets/img/concept-beverage.svg", beforeImage: "", video: "", serviceTag: "Social Media & Advertising Creatives", showTag: false, concept: true, published: true, featured: true },
       { id: "work-003", title: "E-commerce Listing Set — Concept", description: "White-background, infographic and lifestyle images designed as one consistent listing family.", image: "assets/img/concept-listing.svg", beforeImage: "", video: "", serviceTag: "E-commerce Product Visuals", showTag: false, concept: true, published: true, featured: true },

@@ -106,15 +106,31 @@
       var vw = c.work.filter(function (x) { return x.video && x.published; })[0];
       visual = '<div class="card-visual"><div class="video-ph">' + (vw ? '<video muted loop playsinline preload="metadata" src="' + esc(vw.video) + '"></video>' : "") + '<span class="play">▶</span></div></div>';
     }
+    if (!visual && s.visualImage) {
+      visual = '<div class="card-visual"><img src="' + esc(s.visualImage) + '" alt="' + esc(s.name) + ' — live work by Mahfuj Ahmed" loading="lazy"></div>';
+    }
     var list = full ? '<p style="font-weight:800;margin-top:1rem">What\'s Included</p><ul>' + s.included.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"
       : "<ul>" + s.included.slice(0, 3).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>";
+    var packages = "";
+    if (full && s.packages && s.packages.length) {
+      packages = '<div class="pkg-grid">' + s.packages.map(function (pk) {
+        return '<div class="pkg' + (pk.popular ? " popular" : "") + '">' +
+          (pk.popular ? '<span class="pkg-badge">MOST POPULAR</span>' : "") +
+          "<h4>" + esc(pk.name) + '</h4><div class="pkg-price">' + esc(pk.price) + "</div>" +
+          '<small class="pkg-note">' + esc(pk.note || "") + "</small><ul>" +
+          (pk.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+          '<a class="btn ' + (pk.popular ? "btn-primary" : "btn-ghost") + ' btn-sm pkg-cta" href="contact.html?service=' + esc(s.slug) + "&package=" + encodeURIComponent(pk.name + " (" + pk.price + ")") + '">Order This Package</a></div>';
+      }).join("") + '</div><p class="pkg-foot">Final price depends on pages, features and content — send your requirement and I will confirm an exact quote before any payment. No hidden charges.</p>';
+    }
+    var priceLine = (!full && s.packages && s.packages.length)
+      ? '<p class="price-from">Packages from <b>' + esc(s.packages[0].price) + "</b></p>" : "";
     var chips = s.chips && s.chips.length ? '<div class="chips">' + s.chips.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" : "";
     var foot = full
       ? '<div class="foot"><small>' + esc(s.footerNote || "Pricing on request") + '</small><a class="btn btn-primary btn-sm" href="contact.html?service=' + esc(s.slug) + '">Get Started</a></div>'
       : '<a class="learn" href="services.html">Learn more →</a>';
-    return '<article class="card reveal" data-filter="' + esc(s.filter) + '">' + visual +
+    return '<article class="card reveal' + (full && s.packages && s.packages.length ? " card-wide" : "") + '" data-filter="' + esc(s.filter) + '">' + visual +
       '<div class="top"><span class="icon">' + icon(s.icon) + '</span><span class="tag">' + esc(s.group) + "</span></div>" +
-      "<h3>" + esc(s.name) + "</h3><p>" + esc(s.description) + "</p>" + list + chips + foot + "</article>";
+      "<h3>" + esc(s.name) + "</h3><p>" + esc(s.description) + "</p>" + priceLine + list + chips + packages + foot + "</article>";
   }
   function servicesBlock(c, full) {
     var flag = c.services.filter(function (s) { return s.flagship; });
@@ -130,10 +146,13 @@
     return '<button type="button" class="work-card reveal" data-work="' + i + '" aria-label="Open ' + esc(w.title) + '">' +
       '<span class="work-thumb" style="display:block">' +
       (w.concept ? '<span class="badge">CONCEPT SAMPLE</span>' : "") +
+      (w.link ? '<span class="badge live-b">● LIVE WEBSITE</span>' : "") +
       (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "") +
       '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"><span class="zoom">🔍</span></span>' +
       '<span class="work-body" style="display:block"><h3>' + esc(w.title) + "</h3><p>" + esc(w.description) + "</p>" +
-      (w.showTag && w.serviceTag ? '<span class="tag" style="display:inline-block;margin-top:.7rem">' + esc(w.serviceTag) + "</span>" : "") +
+      '<span class="work-meta">' +
+      (w.showTag && w.serviceTag ? '<span class="tag">' + esc(w.serviceTag) + "</span>" : "") +
+      '<span class="comment-count" data-comment-count="' + esc(w.id) + '">💬 Comments</span></span>' +
       "</span></button>";
   }
   function publishedWork(c) { return c.work.filter(function (w) { return w.published; }); }
@@ -159,6 +178,37 @@
   function pageHead(crumb, eyebrow, h1, lead) {
     return '<section class="wrap page-head"><nav class="crumbs"><a href="index.html">Home</a> / ' + esc(crumb) + '</nav>' +
       '<span class="eyebrow">' + esc(eyebrow) + "</span><h1>" + h1 + '</h1><p class="lead">' + esc(lead) + "</p></section>";
+  }
+
+  function liveWebsites(c) {
+    var pub = publishedWork(c);
+    var sites = pub.filter(function (w) { return w.link; });
+    if (!sites.length) return "";
+    return '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">Proof, Not Promises</span>' +
+      '<h2>Live websites I <span class="grad-text">designed &amp; built</span></h2>' +
+      "<p>These are real, live websites — not mockups of imaginary clients. Open any of them, use it on your phone, and imagine your business looking this professional. Your website can be next.</p></div>" +
+      '<div class="work-grid">' + sites.map(function (w) { return workCard(w, pub.indexOf(w)); }).join("") + "</div></section>";
+  }
+  function reviewSection(c) {
+    var opts = c.services.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; }).join("");
+    return '<section class="wrap sec" id="leaveReview"><div class="sec-head reveal"><span class="eyebrow">Public Reviews</span>' +
+      '<h2>Rate my work, <span class="grad-text">leave a review</span></h2>' +
+      "<p>Worked with me, or just explored my designs and live websites? Your honest rating and review help the next client decide — and help me improve. Reviews appear here instantly and are counted in my dashboard.</p></div>" +
+      '<div class="review-layout"><div class="panel review-summary reveal" id="reviewSummary"><p class="sub">Loading reviews…</p></div>' +
+      '<div class="panel reveal"><h3 style="margin-bottom:.4rem">Write your review</h3>' +
+      '<form id="reviewForm" novalidate>' +
+      '<div class="field"><label>Your rating *</label><div class="star-input" id="starInput" role="radiogroup" aria-label="Star rating">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-star="' + n + '" aria-label="' + n + ' star">★</button>'; }).join("") +
+      '</div></div>' +
+      '<div class="field"><label for="rv-name">Your name *</label><input id="rv-name" name="name" autocomplete="name" placeholder="Your name"></div>' +
+      '<div class="field"><label for="rv-service">Service (optional)</label><select id="rv-service" name="serviceTag"><option value="">General feedback</option>' + opts + "</select></div>" +
+      '<div class="field"><label for="rv-text">Your review *</label><textarea id="rv-text" name="text" placeholder="How was the design, communication and delivery?"></textarea></div>' +
+      '<div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="form-error" id="reviewError"></div>' +
+      '<button class="btn btn-primary" type="submit" id="reviewBtn" style="width:100%;justify-content:center">Publish Review</button>' +
+      '<p class="privacy">Your name and review are shown publicly on this page. Spam and abusive reviews are removed from the admin panel.</p>' +
+      "</form></div></div>" +
+      '<div class="public-reviews" id="publicReviews"><p class="sub" style="text-align:center">Loading reviews…</p></div></section>';
   }
 
   var PAGES = {
@@ -225,6 +275,7 @@
           return '<div class="step"><b>0' + (i + 1) + "</b>" + esc(s) + "</div>";
         }).join("") + "</div></section>" +
         '<section class="wrap sec">' + servicesBlock(c, true) + "</section>" +
+        liveWebsites(c) +
         cta(c, "Have a product that deserves better visuals?", "better visuals?",
           "Send me your product photo and tell me where you sell — I will reply with the best service and a clear quote.", ctaSecondary(c));
     },
@@ -254,9 +305,9 @@
       var testi = c.testimonials.filter(function (t) { return t.published; });
       var body;
       if (!testi.length) {
-        body = '<section class="wrap sec"><div class="empty reveal"><div class="q grad-text">“</div><h3>Be my first published review</h3>' +
-          "<p>I am currently taking on new product-visual projects. Send me your product photo, and if the work earns it, your honest feedback will be the first one featured here.</p>" +
-          '<div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary magnetic" href="contact.html">Start a Project</a><a class="btn btn-ghost magnetic" href="work.html">See My Work</a></div></div></section>';
+        body = '<section class="wrap sec"><div class="empty reveal"><div class="q grad-text">“</div><h3>Your review could be the first one here</h3>' +
+          "<p>I am currently taking on new projects. Explore my live websites and sample designs, and if the work earns it, leave your honest rating below — it publishes instantly.</p>" +
+          '<div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary magnetic" href="#leaveReview">Leave a Review</a><a class="btn btn-ghost magnetic" href="work.html">See My Work</a></div></div></section>';
       } else {
         var f = testi.filter(function (t) { return t.featured; })[0] || testi[0];
         body = '<section class="wrap sec"><div class="featured-review reveal" id="featuredReview">' +
@@ -271,7 +322,7 @@
       }
       return pageHead("Testimonials", "Client Feedback", 'What clients say<br><span class="grad-text">about working with me</span>',
         "I am building my client list around one promise: your product stays true to the original, every design arrives with a Before/After comparison, and you always know exactly what you are approving. Feedback from real projects is published here as it comes in — with each client's permission.") +
-        body +
+        body + reviewSection(c) +
         cta(c, "Have a product that deserves better visuals?", "better visuals?",
           "Send me your product photo and tell me where you sell — I will reply with the best service and a clear quote.", ctaSecondary(c));
     },
@@ -314,7 +365,8 @@
       '<button class="v-close" id="vClose" aria-label="Close">✕</button>' +
       '<button class="v-nav v-prev" id="vPrev" aria-label="Previous">‹</button>' +
       '<button class="v-nav v-next" id="vNext" aria-label="Next">›</button>' +
-      '<div class="viewer-box"><div class="viewer-media" id="vMedia"></div><div class="viewer-body"><h3 id="vTitle"></h3><p id="vDesc"></p></div></div></div>';
+      '<div class="viewer-box"><div class="viewer-media" id="vMedia"></div><div class="viewer-body"><h3 id="vTitle"></h3><p id="vDesc"></p>' +
+      '<div id="vLink"></div><div class="viewer-social" id="vSocial"></div></div></div></div>';
   }
   root.SiteRender = { renderPage: renderPage, esc: esc, stars: stars, avatar: avatar, personLine: personLine, baSlider: baSlider, publishedWork: publishedWork };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SiteRender;

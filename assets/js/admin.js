@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("adminApp");
-  var content = null, templates = {}, messages = [], section = "dashboard", username = "";
+  var content = null, templates = {}, messages = [], social = null, section = "dashboard", username = "";
   var esc = window.SiteRender.esc;
 
   function toast(msg, isErr) {
@@ -37,6 +37,29 @@
     });
     if (saved.contact && saved.contact.socials) out.contact.socials = Object.assign({}, window.DEFAULT_CONTENT.contact.socials, saved.contact.socials);
       Object.keys(window.DEFAULT_CONTENT.contact.socials).forEach(function (k) { if (!out.contact.socials[k]) out.contact.socials[k] = window.DEFAULT_CONTENT.contact.socials[k]; });
+    if (Array.isArray(out.services)) {
+      var defSvc = {};
+      window.DEFAULT_CONTENT.services.forEach(function (d) { defSvc[d.slug] = d; });
+      out.services = out.services.map(function (svc) {
+        var d = defSvc[svc.slug];
+        if (!d) return svc;
+        var merged = Object.assign({}, d, svc);
+        if (!svc.visualImage && d.visualImage) merged.visualImage = d.visualImage;
+        if (!svc.packages && d.packages) {
+          merged.packages = d.packages;
+          if (!svc.footerNote || svc.footerNote === "Pricing on request") merged.footerNote = d.footerNote;
+          merged.description = d.description;
+          merged.included = d.included;
+        }
+        return merged;
+      });
+    }
+    if (Array.isArray(out.work)) {
+      var have = {};
+      out.work.forEach(function (w) { have[w.id] = true; });
+      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^site-/.test(w.id) && !have[w.id]; });
+      if (fresh.length) out.work = fresh.concat(out.work);
+    }
     return out;
   }
   function applyTheme() {
@@ -202,7 +225,7 @@
   /* ---------- sections ---------- */
   var SECTIONS = [
     ["dashboard", "Dashboard"], ["home", "Home Page"], ["work", "My Work"], ["services", "Services"],
-    ["about", "About Me"], ["testimonials", "Testimonials"], ["contact", "Contact Information"],
+    ["about", "About Me"], ["testimonials", "Testimonials"], ["social", "Reviews & Comments"], ["contact", "Contact Information"],
     ["inbox", "Inbox"], ["media", "Images / Media"], ["theme", "Theme / Colors"],
     ["settings", "Website Settings"], ["account", "Admin Account"]
   ];
@@ -212,7 +235,8 @@
       '<a class="brand" href="index.html"><span class="logo">' + esc(content.settings.logoInitials || "M") + "</span>" + esc(content.settings.brandName) + "</a>" +
       "<nav>" + SECTIONS.map(function (s) {
         return '<button type="button" data-sec="' + s[0] + '"' + (section === s[0] ? ' class="active"' : "") + ">" + s[1] +
-          (s[0] === "inbox" && unread ? ' <span class="count-badge">' + unread + "</span>" : "") + "</button>";
+          (s[0] === "inbox" && unread ? ' <span class="count-badge">' + unread + "</span>" : "") +
+          (s[0] === "social" && social && social.counts && social.counts.pending ? ' <span class="count-badge">' + social.counts.pending + "</span>" : "") + "</button>";
       }).join("") + "</nav>" +
       '<div style="margin-top:1.6rem;display:flex;flex-direction:column;gap:.6rem">' +
       '<a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener" style="justify-content:center">View Website ↗</a>' +
@@ -242,7 +266,11 @@
       '<button class="dash-card" data-go="work"><b>' + pub + '</b><span>Published work (' + draft + ' draft)</span></button>' +
       '<button class="dash-card" data-go="services"><b>' + content.services.length + '</b><span>Services</span></button>' +
       '<button class="dash-card" data-go="testimonials"><b>' + reviews + '</b><span>Published reviews</span></button>' +
-      '<button class="dash-card" data-go="inbox"><b>' + unread + '</b><span>Unread messages</span></button></div>' +
+      '<button class="dash-card" data-go="inbox"><b>' + unread + '</b><span>Unread messages</span></button>' +
+      '<button class="dash-card" data-go="social"><b>' + (social && social.summary ? social.summary.count : 0) + '</b><span>Public reviews' +
+      (social && social.summary && social.summary.count ? " · " + social.summary.average.toFixed(1) + "★ average" : "") +
+      (social && social.counts && social.counts.pending ? " · " + social.counts.pending + " pending" : "") + '</span></button>' +
+      '<button class="dash-card" data-go="social"><b>' + (social && social.counts ? social.counts.comments : 0) + '</b><span>Design comments</span></button></div>' +
       '<div class="panel"><h2>Quick start</h2><p class="sub">Add a finished design in <b>My Work</b> (upload screenshot → title → Publish), read enquiries in <b>Inbox</b>, and paste a real client review in <b>Testimonials</b> when one arrives.</p>' +
       '<div class="row-btns"><button class="btn btn-primary btn-sm" data-go="work" type="button">Add Work</button>' +
       '<button class="btn btn-ghost btn-sm" data-go="inbox" type="button">Open Inbox</button>' +
@@ -317,6 +345,7 @@
           imgField("Screenshot", "w-image-" + i, w.image) +
           imgField("Before image (optional — enables Before/After slider)", "w-before-" + i, w.beforeImage) +
           f("Video (optional MP4 URL or video link)", "w-video-" + i, w.video) +
+          f("Live website link (optional — shows LIVE badge + Visit button)", "w-link-" + i, w.link) +
           '<div class="grid2">' + sel("Service tag", "w-tag-" + i, w.serviceTag, [""].concat(serviceNames)) +
           f("Item ID (keep stable)", "w-id-" + i, w.id) + "</div>" +
           ta("Private prompt template (admin-only, never public)", "w-template-" + i, templates[w.id] || "") +
@@ -330,7 +359,7 @@
         var oldId = w.id;
         w.title = val("w-title-" + i); w.description = val("w-desc-" + i);
         w.image = val("w-image-" + i); w.beforeImage = val("w-before-" + i);
-        w.video = val("w-video-" + i); w.serviceTag = val("w-tag-" + i);
+        w.video = val("w-video-" + i); w.link = val("w-link-" + i); w.serviceTag = val("w-tag-" + i);
         w.id = val("w-id-" + i) || oldId;
         var tpl = val("w-template-" + i);
         if (oldId !== w.id && templates[oldId] !== undefined) delete templates[oldId];
@@ -392,6 +421,8 @@
           lines("What's Included (one per line)", "s-included-" + i, s.included) +
           f("Deliverable chips (comma separated)", "s-chips-" + i, (s.chips || []).join(", ")) +
           '<div class="grid2">' + f("Footer note", "s-note-" + i, s.footerNote) + f("Slug (keep stable)", "s-slug-" + i, s.slug) + "</div>" +
+          imgField("Service visual image (optional — shown on the card)", "s-visualImage-" + i, s.visualImage) +
+          ta("Pricing packages (JSON — name, price, note, features, popular; leave [] for none)", "s-packages-" + i, JSON.stringify(s.packages || [], null, 1), true) +
           check("Flagship wide card", "s-flag-" + i, s.flagship) +
           sel("Flagship card visual", "s-visual-" + i, s.visual || "", [["", "None"], ["beforeafter", "Before/After slider"], ["video", "Video preview"]]) + "</div>";
       }).join("") + saveBar());
@@ -403,6 +434,10 @@
         s.chips = val("s-chips-" + i).split(",").map(function (x) { return x.trim(); }).filter(Boolean);
         s.footerNote = val("s-note-" + i); s.slug = val("s-slug-" + i) || s.slug;
         s.flagship = checked("s-flag-" + i); s.visual = val("s-visual-" + i);
+        s.visualImage = val("s-visualImage-" + i);
+        try { s.packages = JSON.parse(val("s-packages-" + i) || "[]"); }
+        catch (e) { throw new Error("Packages JSON is invalid for service " + (i + 1) + " (" + s.name + "). Fix it or set [] ."); }
+        if (!Array.isArray(s.packages)) throw new Error("Packages must be a JSON list for service " + (i + 1) + ".");
       });
     }
     bindListControls(list, collect, renderServices);
@@ -478,6 +513,77 @@
       list.unshift({ name: "", role: "", serviceTag: "", stars: 0, text: "", photo: "", source: "", permission: false, published: false, featured: false });
       renderTestimonials(); window.scrollTo(0, 0);
     });
+  }
+
+  function socialItemHtml(type, x) {
+    var workTitle = "";
+    if (type === "comment") {
+      var w = content.work.filter(function (i) { return i.id === x.workId; })[0];
+      workTitle = w ? w.title : x.workId;
+    }
+    var statusBadge = x.status === "approved" ? '<span class="count-badge" style="background:#059669">LIVE</span>'
+      : x.status === "pending" ? '<span class="count-badge">PENDING</span>'
+      : '<span class="count-badge" style="background:#6b7280">HIDDEN</span>';
+    return '<div class="msg"><div class="item-head" style="margin-bottom:.4rem"><b>' + esc(x.name) + " " + statusBadge + '</b>' +
+      '<span class="meta">' + esc(new Date(x.at).toLocaleString()) + "</span></div>" +
+      (type === "review"
+        ? '<p class="meta"><span style="color:#f59e0b;letter-spacing:.15em">' + window.SiteRender.stars(x.rating) + "</span> " + x.rating + "/5" +
+          (x.serviceTag ? " · " + esc(x.serviceTag) : "") + "</p>"
+        : '<p class="meta">On: <b>' + esc(workTitle) + "</b></p>") +
+      '<p style="margin:.7rem 0;white-space:pre-wrap">' + esc(x.text) + "</p>" +
+      '<div class="row-btns">' +
+      (x.status !== "approved" ? '<button type="button" class="mini" data-soc-act="approve" data-soc-type="' + type + '" data-soc-id="' + esc(x.id) + '">Approve / Show</button>' : "") +
+      (x.status !== "hidden" ? '<button type="button" class="mini" data-soc-act="hide" data-soc-type="' + type + '" data-soc-id="' + esc(x.id) + '">Hide</button>' : "") +
+      '<button type="button" class="mini danger" data-soc-act="delete" data-soc-type="' + type + '" data-soc-id="' + esc(x.id) + '">Delete</button>' +
+      "</div></div>";
+  }
+  function renderSocial() {
+    if (!social) {
+      shell(head("Reviews & Comments", "Loading…"));
+      loadSocial().then(render);
+      return;
+    }
+    var st = social.settings || {};
+    shell(head("Reviews & Comments", "Every public review and design comment, stored in your database. Approve, hide or delete anything here — changes are live instantly. The public average and count update automatically.") +
+      '<div class="dash-grid">' +
+      '<div class="dash-card"><b>' + social.summary.count + '</b><span>Live reviews</span></div>' +
+      '<div class="dash-card"><b>' + (social.summary.count ? social.summary.average.toFixed(1) + "★" : "—") + '</b><span>Average rating</span></div>' +
+      '<div class="dash-card"><b>' + social.counts.comments + '</b><span>Total comments</span></div>' +
+      '<div class="dash-card"><b>' + social.counts.pending + '</b><span>Waiting approval</span></div></div>' +
+      '<div class="panel"><h2>Controls</h2>' +
+      check("Public reviews ON (visitors can rate & review)", "soc-reviewsOn", st.reviewsOn) +
+      check("Design comments ON (visitors can comment on work)", "soc-commentsOn", st.commentsOn) +
+      check("Require my approval before publishing (off = publish instantly)", "soc-requireApproval", st.requireApproval) +
+      '<div class="row-btns" style="margin-top:1rem"><button class="btn btn-primary btn-sm" id="socSaveSettings" type="button">Save Controls</button>' +
+      '<button class="btn btn-ghost btn-sm" id="socRefresh" type="button">↻ Refresh</button>' +
+      '<a class="btn btn-ghost btn-sm" href="testimonials.html" target="_blank" rel="noopener">View Public Reviews ↗</a></div></div>' +
+      "<h2 style=\"margin:1.6rem 0 1rem\">Reviews (" + social.reviews.length + ")</h2>" +
+      (social.reviews.length ? social.reviews.map(function (r) { return socialItemHtml("review", r); }).join("")
+        : '<div class="panel"><p class="sub" style="margin:0">No public reviews yet. Share your Testimonials page link and ask clients to rate you there.</p></div>') +
+      "<h2 style=\"margin:1.6rem 0 1rem\">Design comments (" + social.comments.length + ")</h2>" +
+      (social.comments.length ? social.comments.map(function (c) { return socialItemHtml("comment", c); }).join("")
+        : '<div class="panel"><p class="sub" style="margin:0">No comments yet. Visitors can comment inside every design in My Work.</p></div>'));
+    document.getElementById("socSaveSettings").addEventListener("click", function () {
+      api("/api/admin/social/settings", { method: "POST", body: {
+        reviewsOn: checked("soc-reviewsOn"), commentsOn: checked("soc-commentsOn"),
+        requireApproval: checked("soc-requireApproval")
+      } }).then(function () { toast("✓ Controls saved — live now."); return loadSocial(); }).then(render)
+        .catch(function (e) { toast(e.message, true); });
+    });
+    document.getElementById("socRefresh").addEventListener("click", function () { loadSocial().then(render); });
+    document.querySelectorAll("[data-soc-act]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var act = b.getAttribute("data-soc-act");
+        if (act === "delete" && !confirm("Delete this permanently?")) return;
+        api("/api/admin/social/action", { method: "POST", body: {
+          type: b.getAttribute("data-soc-type"), id: b.getAttribute("data-soc-id"), action: act
+        } }).then(function () { toast("✓ Done."); return loadSocial(); }).then(render)
+          .catch(function (e) { toast(e.message, true); });
+      });
+    });
+  }
+  function loadSocial() {
+    return api("/api/admin/social").then(function (j) { social = j; }).catch(function () { social = null; });
   }
 
   function renderContact() {
@@ -700,7 +806,7 @@
   function render() {
     applyTheme();
     ({ dashboard: renderDashboard, home: renderHome, work: renderWork, services: renderServices,
-       about: renderAbout, testimonials: renderTestimonials, contact: renderContact, inbox: renderInbox,
+       about: renderAbout, testimonials: renderTestimonials, social: renderSocial, contact: renderContact, inbox: renderInbox,
        media: renderMedia, theme: renderTheme, settings: renderSettings, account: renderAccount }[section] || renderDashboard)();
   }
   function loadMessages() {
@@ -750,7 +856,7 @@
       return api("/api/admin/content").then(function (j) {
         content = mergeDefaults(j.content);
         templates = j.promptTemplates || {};
-        return loadMessages();
+        return loadMessages().then(loadSocial);
       }).then(render);
     }).catch(function (e) {
       root.innerHTML = '<div class="login-wrap"><div class="panel login-box"><h1 style="font-size:1.8rem">Admin unavailable</h1>' +

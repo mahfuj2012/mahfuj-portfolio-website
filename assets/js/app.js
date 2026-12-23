@@ -41,6 +41,31 @@
     });
     if (saved.contact && saved.contact.socials) out.contact.socials = Object.assign({}, window.DEFAULT_CONTENT.contact.socials, saved.contact.socials);
       Object.keys(window.DEFAULT_CONTENT.contact.socials).forEach(function (k) { if (!out.contact.socials[k]) out.contact.socials[k] = window.DEFAULT_CONTENT.contact.socials[k]; });
+    // Upgrade path: older saved content gains new default fields (service
+    // visuals/packages, live-website work items) without losing admin edits.
+    if (Array.isArray(out.services)) {
+      var defSvc = {};
+      window.DEFAULT_CONTENT.services.forEach(function (d) { defSvc[d.slug] = d; });
+      out.services = out.services.map(function (svc) {
+        var d = defSvc[svc.slug];
+        if (!d) return svc;
+        var merged = Object.assign({}, d, svc);
+        if (!svc.visualImage && d.visualImage) merged.visualImage = d.visualImage;
+        if (!svc.packages && d.packages) {
+          merged.packages = d.packages;
+          if (!svc.footerNote || svc.footerNote === "Pricing on request") merged.footerNote = d.footerNote;
+          merged.description = d.description;
+          merged.included = d.included;
+        }
+        return merged;
+      });
+    }
+    if (Array.isArray(out.work)) {
+      var have = {};
+      out.work.forEach(function (w) { have[w.id] = true; });
+      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^site-/.test(w.id) && !have[w.id]; });
+      if (fresh.length) out.work = fresh.concat(out.work);
+    }
     return out;
   }
 
@@ -192,6 +217,7 @@
     });
 
     wireViewer();
+    wireSocial();
     wireTestimonials();
     wireSlider();
     wireContact();
@@ -217,7 +243,7 @@
       if (e.key === "ArrowLeft") stepViewer(-1);
       if (e.key === "ArrowRight") stepViewer(1);
       if (e.key === "Tab") { // simple focus trap
-        var focusables = viewer.querySelectorAll("button, [href], video[controls]");
+        var focusables = viewer.querySelectorAll("button, [href], video[controls], input, textarea");
         if (!focusables.length) return;
         var first = focusables[0], last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -256,6 +282,174 @@
     }
     document.getElementById("vTitle").textContent = w.title;
     document.getElementById("vDesc").textContent = w.description;
+    var linkBox = document.getElementById("vLink");
+    if (linkBox) {
+      linkBox.innerHTML = w.link
+        ? '<a class="btn btn-primary btn-sm" href="' + window.SiteRender.esc(w.link) + '" target="_blank" rel="noopener">Visit Live Website ↗</a>' +
+          ' <a class="btn btn-ghost btn-sm" href="contact.html?service=' + (w.serviceTag === "UI/UX Design" ? "ui-ux-design" : "ai-full-stack-website") + '">I Want a Website Like This</a>'
+        : "";
+    }
+    renderViewerComments(w);
+  }
+
+  /* ---------- public reviews & comments ---------- */
+  var socialData = null;
+  function escHtml(v) { return window.SiteRender.esc(v); }
+  function starsHtml(n) { return '<span class="stars">' + window.SiteRender.stars(n) + "</span>"; }
+  function timeAgo(iso) {
+    var t = new Date(iso).getTime();
+    if (!t) return "";
+    var mins = Math.max(1, Math.round((Date.now() - t) / 60000));
+    if (mins < 60) return mins + " min ago";
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+    var days = Math.round(hrs / 24);
+    if (days < 30) return days + (days === 1 ? " day ago" : " days ago");
+    return new Date(iso).toLocaleDateString();
+  }
+  function fetchSocial() {
+    return fetch("/api/social", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.ok) { socialData = j; paintSocial(); } return j; })
+      .catch(function () { return null; });
+  }
+  function paintSocial() {
+    if (!socialData) return;
+    document.querySelectorAll("[data-comment-count]").forEach(function (el) {
+      var n = (socialData.commentCounts || {})[el.getAttribute("data-comment-count")] || 0;
+      el.textContent = "💬 " + (n ? n + (n === 1 ? " comment" : " comments") : "Comment");
+    });
+    paintReviews();
+    var viewer = document.getElementById("viewer");
+    if (viewer && viewer.classList.contains("open")) {
+      var w = viewerState.list[viewerState.idx];
+      if (w) renderViewerComments(w, true);
+    }
+  }
+  function paintReviews() {
+    var box = document.getElementById("publicReviews");
+    var summary = document.getElementById("reviewSummary");
+    if (!box && !summary) return;
+    var reviews = socialData.reviews || [], sum = socialData.summary || { count: 0, average: 0, distribution: {} };
+    if (summary) {
+      if (!sum.count) {
+        summary.innerHTML = '<div class="big-rating">—</div><p class="sub">No public reviews yet.<br>Be the first to rate my work.</p>';
+      } else {
+        var bars = [5, 4, 3, 2, 1].map(function (n) {
+          var c = (sum.distribution || {})[n] || 0;
+          var pct = sum.count ? Math.round(c / sum.count * 100) : 0;
+          return '<div class="dist-row"><span>' + n + ' ★</span><span class="dist-bar"><i style="width:' + pct + '%"></i></span><span>' + c + "</span></div>";
+        }).join("");
+        summary.innerHTML = '<div class="big-rating">' + sum.average.toFixed(1) + '</div>' + starsHtml(Math.round(sum.average)) +
+          '<p class="sub" style="margin:.5rem 0 1.1rem">Based on <b>' + sum.count + "</b> public review" + (sum.count === 1 ? "" : "s") + "</p>" + bars;
+      }
+    }
+    if (box) {
+      box.innerHTML = reviews.length ? '<div class="review-grid">' + reviews.map(function (r) {
+        return '<article class="card public-review">' + starsHtml(r.rating) +
+          "<blockquote>“" + escHtml(r.text) + "”</blockquote>" +
+          '<div class="person">' + window.SiteRender.avatar({ name: r.name }) +
+          "<div><b>" + escHtml(r.name) + "</b><small>" + escHtml(r.serviceTag || "General feedback") + " · " + escHtml(timeAgo(r.at)) + "</small></div></div></article>";
+      }).join("") + "</div>"
+        : '<p class="sub" style="text-align:center">No reviews yet — yours will appear here the moment you publish it.</p>';
+    }
+  }
+  function renderViewerComments(w, keepForm) {
+    var box = document.getElementById("vSocial");
+    if (!box) return;
+    var comments = socialData ? (socialData.comments || []).filter(function (c) { return c.workId === w.id; }) : [];
+    var savedName = "";
+    try { savedName = localStorage.getItem("portfolio-commenter") || ""; } catch (e) {}
+    var listHtml = comments.length
+      ? comments.map(function (c) {
+          return '<div class="comment">' + window.SiteRender.avatar({ name: c.name }) +
+            '<div><b>' + escHtml(c.name) + '</b> <small>' + escHtml(timeAgo(c.at)) + "</small><p>" + escHtml(c.text) + "</p></div></div>";
+        }).join("")
+      : '<p class="sub">No comments yet — tell me what you think of this design.</p>';
+    if (keepForm && box.querySelector("#commentForm")) {
+      var list = box.querySelector(".comment-list");
+      if (list) list.innerHTML = listHtml;
+      var head = box.querySelector(".comments-head");
+      if (head) head.textContent = "💬 Comments (" + comments.length + ")";
+      return;
+    }
+    box.innerHTML = '<h4 class="comments-head">💬 Comments (' + comments.length + ')</h4><div class="comment-list">' + listHtml + "</div>" +
+      '<form id="commentForm" class="comment-form" novalidate>' +
+      '<input id="cm-name" placeholder="Your name" autocomplete="name" value="' + escHtml(savedName) + '">' +
+      '<textarea id="cm-text" placeholder="Write a comment about this design…" rows="2"></textarea>' +
+      '<div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="form-error" id="commentError"></div>' +
+      '<button class="btn btn-primary btn-sm" type="submit" id="commentBtn">Post Comment</button></form>';
+    var form = box.querySelector("#commentForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = box.querySelector("#cm-name").value.trim();
+      var text = box.querySelector("#cm-text").value.trim();
+      var err = box.querySelector("#commentError");
+      var btn = box.querySelector("#commentBtn");
+      function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+      if (name.length < 2) return fail("Please enter your name.");
+      if (text.length < 2) return fail("Please write your comment.");
+      err.style.display = "none"; btn.disabled = true; btn.textContent = "Posting…";
+      fetch("/api/comments", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workId: w.id, name: name, text: text, website: form.querySelector('[name="website"]').value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false; btn.textContent = "Post Comment";
+          if (!res.ok || !res.j.ok) return fail(res.j.error || "Could not post — please try again.");
+          try { localStorage.setItem("portfolio-commenter", name); } catch (e2) {}
+          socialData = res.j;
+          box.querySelector("#cm-text").value = "";
+          if (res.j.status === "pending") fail("Thanks! Your comment is waiting for approval and will appear shortly.");
+          paintSocial();
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "Post Comment"; fail("Network problem — please try again."); });
+    });
+  }
+  function wireSocial() {
+    fetchSocial();
+    var form = document.getElementById("reviewForm");
+    if (!form) return;
+    var rating = 0;
+    var starBtns = form.querySelectorAll("#starInput button");
+    function paintStars() {
+      starBtns.forEach(function (b) { b.classList.toggle("on", Number(b.getAttribute("data-star")) <= rating); });
+    }
+    starBtns.forEach(function (b) {
+      b.addEventListener("click", function () { rating = Number(b.getAttribute("data-star")); paintStars(); });
+      b.addEventListener("pointerenter", function () {
+        var n = Number(b.getAttribute("data-star"));
+        starBtns.forEach(function (x) { x.classList.toggle("on", Number(x.getAttribute("data-star")) <= n); });
+      });
+    });
+    form.querySelector("#starInput").addEventListener("pointerleave", paintStars);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("rv-name").value.trim();
+      var text = document.getElementById("rv-text").value.trim();
+      var serviceTag = document.getElementById("rv-service").value;
+      var err = document.getElementById("reviewError");
+      var btn = document.getElementById("reviewBtn");
+      function fail(msg) { err.textContent = msg; err.style.display = "block"; err.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      if (!rating) return fail("Please tap the stars to choose your rating.");
+      if (name.length < 2) return fail("Please enter your name.");
+      if (text.length < 5) return fail("Please write a little more in your review.");
+      err.style.display = "none"; btn.disabled = true; btn.textContent = "Publishing…";
+      fetch("/api/reviews", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, rating: rating, text: text, serviceTag: serviceTag, website: form.querySelector('[name="website"]').value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false; btn.textContent = "Publish Review";
+          if (!res.ok || !res.j.ok) return fail(res.j.error || "Could not publish — please try again.");
+          socialData = res.j;
+          form.reset(); rating = 0; paintStars();
+          paintSocial();
+          var box = document.getElementById("publicReviews");
+          if (res.j.status === "pending") fail("Thank you! Your review is waiting for approval and will appear here shortly.");
+          else if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "Publish Review"; fail("Network problem — please try again."); });
+    });
   }
   function stepViewer(d) {
     var n = viewerState.list.length; if (!n) return;
@@ -332,6 +526,11 @@
     var svc = params.get("service");
     var select = document.getElementById("cf-service");
     if (svc && select && select.querySelector('option[value="' + svc + '"]')) select.value = svc;
+    var pkg = params.get("package");
+    if (pkg) {
+      var msgEl = document.getElementById("cf-message");
+      if (msgEl && !msgEl.value) msgEl.value = "Hi Mahfuj, I want to order the " + pkg + " package. Here is what I need: ";
+    }
 
     var photoData = "";
     var drop = document.getElementById("photoDrop"), input = document.getElementById("photoInput");
