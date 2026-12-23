@@ -99,7 +99,38 @@ async function readJSON(pathname, access, fallback) {
 async function writeJSON(pathname, obj, access) {
   await storePut(pathname, JSON.stringify(obj), { access, contentType: "application/json" });
 }
-const emptyPrivate = () => ({ credentials: null, lockout: { fails: 0, until: 0 }, messages: [], promptTemplates: {} });
+const emptyPrivate = () => ({ credentials: null, lockout: { fails: 0, until: 0 }, messages: [], promptTemplates: {},
+  social: { reviews: [], comments: [], settings: { reviewsOn: true, commentsOn: true, requireApproval: false } } });
+function socialOf(priv) {
+  if (!priv.social || typeof priv.social !== "object") priv.social = { reviews: [], comments: [], settings: {} };
+  if (!Array.isArray(priv.social.reviews)) priv.social.reviews = [];
+  if (!Array.isArray(priv.social.comments)) priv.social.comments = [];
+  priv.social.settings = Object.assign({ reviewsOn: true, commentsOn: true, requireApproval: false }, priv.social.settings || {});
+  return priv.social;
+}
+function publicSocial(priv) {
+  const soc = socialOf(priv);
+  const reviews = soc.reviews.filter(r => r.status === "approved");
+  const comments = soc.comments.filter(c => c.status === "approved");
+  const total = reviews.reduce((a, r) => a + (Number(r.rating) || 0), 0);
+  const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  reviews.forEach(r => { if (distribution[r.rating] !== undefined) distribution[r.rating]++; });
+  const commentCounts = {};
+  comments.forEach(c => { commentCounts[c.workId] = (commentCounts[c.workId] || 0) + 1; });
+  return {
+    settings: { reviewsOn: soc.settings.reviewsOn, commentsOn: soc.settings.commentsOn },
+    reviews, comments, commentCounts,
+    summary: { count: reviews.length, average: reviews.length ? Math.round(total / reviews.length * 10) / 10 : 0, distribution }
+  };
+}
+const socialHits = new Map();
+function socialRateLimited(ip) {
+  const now = Date.now(), windowMs = 3600 * 1000;
+  const hits = (socialHits.get(ip) || []).filter(t => now - t < windowMs);
+  hits.push(now); socialHits.set(ip, hits);
+  return hits.length > 8;
+}
+function cleanText(v, max) { return String(v || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max); }
 /* Preferred: a dedicated private Blob store (BLOB_PRIVATE_READ_WRITE_TOKEN).
    If only the public store is connected, private data is AES-256-GCM
    encrypted with a key derived from SESSION_SECRET before it touches the
@@ -301,6 +332,44 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { ok: true });
     }
 
+    /* public reviews & comments */
+    if (route === "social" && method === "GET") {
+      const priv = await readPrivate();
+      return send(res, 200, Object.assign({ ok: true }, publicSocial(priv)));
+    }
+    if ((route === "reviews" || route === "comments") && method === "POST") {
+      const body = await readBody(req);
+      if (body.website) return send(res, 200, { ok: true }); // honeypot: silent drop
+      const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+      if (socialRateLimited(ip)) return send(res, 429, { ok: false, error: "Too many submissions from this connection. Please try again later." });
+      const priv = await readPrivate();
+      const soc = socialOf(priv);
+      const name = cleanText(body.name, 60);
+      if (name.length < 2) return send(res, 400, { ok: false, error: "Please enter your name." });
+      const status = soc.settings.requireApproval ? "pending" : "approved";
+      const base = { id: (route === "reviews" ? "rev-" : "com-") + Date.now().toString(36) + "-" + crypto.randomBytes(3).toString("hex"),
+        name, status, at: new Date().toISOString() };
+      if (route === "reviews") {
+        if (!soc.settings.reviewsOn) return send(res, 403, { ok: false, error: "Reviews are currently closed." });
+        const rating = Math.round(Number(body.rating));
+        const text = cleanText(body.text, 1000);
+        if (!(rating >= 1 && rating <= 5)) return send(res, 400, { ok: false, error: "Please choose a star rating." });
+        if (text.length < 5) return send(res, 400, { ok: false, error: "Please write a little more in your review." });
+        soc.reviews.unshift(Object.assign(base, { rating, text, serviceTag: cleanText(body.serviceTag, 80) }));
+        soc.reviews = soc.reviews.slice(0, 2000);
+      } else {
+        if (!soc.settings.commentsOn) return send(res, 403, { ok: false, error: "Comments are currently closed." });
+        const workId = cleanText(body.workId, 80);
+        const text = cleanText(body.text, 600);
+        if (!/^[a-zA-Z0-9_-]{1,80}$/.test(workId)) return send(res, 400, { ok: false, error: "Missing design reference." });
+        if (text.length < 2) return send(res, 400, { ok: false, error: "Please write your comment." });
+        soc.comments.unshift(Object.assign(base, { workId, text }));
+        soc.comments = soc.comments.slice(0, 2000);
+      }
+      await writePrivate(priv);
+      return send(res, 200, Object.assign({ ok: true, status }, publicSocial(priv)));
+    }
+
     /* auth status / setup / login / logout */
     if (route === "auth/status" && method === "GET") {
       const priv = await readPrivate();
@@ -412,6 +481,40 @@ module.exports = async function handler(req, res) {
       priv.messages = (priv.messages || []).filter(m => m.id !== id);
       await writePrivate(priv);
       return send(res, 200, { ok: true });
+    }
+    if (route === "admin/social" && method === "GET") {
+      const soc = socialOf(priv);
+      const pub = publicSocial(priv);
+      return send(res, 200, { ok: true, reviews: soc.reviews, comments: soc.comments,
+        settings: soc.settings, summary: pub.summary,
+        counts: { reviews: soc.reviews.length, comments: soc.comments.length,
+          pending: soc.reviews.concat(soc.comments).filter(x => x.status === "pending").length } });
+    }
+    if (route === "admin/social/action" && method === "POST") {
+      const body = await readBody(req);
+      const soc = socialOf(priv);
+      const list = body.type === "review" ? soc.reviews : body.type === "comment" ? soc.comments : null;
+      if (!list) return send(res, 400, { ok: false, error: "Unknown type." });
+      const item = list.filter(x => x.id === body.id)[0];
+      if (!item && body.action !== "delete") return send(res, 404, { ok: false, error: "Item not found." });
+      if (body.action === "approve") item.status = "approved";
+      else if (body.action === "hide") item.status = "hidden";
+      else if (body.action === "pending") item.status = "pending";
+      else if (body.action === "delete") {
+        if (body.type === "review") soc.reviews = soc.reviews.filter(x => x.id !== body.id);
+        else soc.comments = soc.comments.filter(x => x.id !== body.id);
+      } else return send(res, 400, { ok: false, error: "Unknown action." });
+      await writePrivate(priv);
+      return send(res, 200, { ok: true });
+    }
+    if (route === "admin/social/settings" && method === "POST") {
+      const body = await readBody(req);
+      const soc = socialOf(priv);
+      ["reviewsOn", "commentsOn", "requireApproval"].forEach(k => {
+        if (typeof body[k] === "boolean") soc.settings[k] = body[k];
+      });
+      await writePrivate(priv);
+      return send(res, 200, { ok: true, settings: soc.settings });
     }
     if (route === "upload" && method === "POST") {
       const body = await readBody(req);
