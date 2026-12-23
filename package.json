@@ -1,0 +1,16 @@
+{
+  "name": "mahfuj-portfolio-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mahfuj Ahmed \u2014 Graphic Designer | AI Product Visuals & Social Media Advertising. Portfolio website with admin panel, hosted on Vercel.",
+  "scripts": {
+    "dev": "LOCAL_DEV=1 node tools/dev-server.js",
+    "prerender": "node tools/prerender.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "latest"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
