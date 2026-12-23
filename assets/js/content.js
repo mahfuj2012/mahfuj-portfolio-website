@@ -32,7 +32,7 @@
         threads: "https://www.threads.net/@mahfuj_mahin",
         behance: "https://behance.net/mdmahfuj9",
         adobeStock: "https://stock.adobe.com/contributor/212151010/Mahfuj",
-        linkedin: "",
+        linkedin: "https://www.linkedin.com/in/mahfuj-ahmed-665749223/",
         github: "https://github.com/mahfuj2012"
       },
       pageHeading1: "Let's make your product",

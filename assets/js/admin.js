@@ -36,6 +36,7 @@
       else if (saved[k] !== undefined) out[k] = saved[k];
     });
     if (saved.contact && saved.contact.socials) out.contact.socials = Object.assign({}, window.DEFAULT_CONTENT.contact.socials, saved.contact.socials);
+      Object.keys(window.DEFAULT_CONTENT.contact.socials).forEach(function (k) { if (!out.contact.socials[k]) out.contact.socials[k] = window.DEFAULT_CONTENT.contact.socials[k]; });
     return out;
   }
   function applyTheme() {
