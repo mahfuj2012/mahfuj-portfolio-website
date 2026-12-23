@@ -522,3 +522,7 @@ html[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(236,72
 .socials a.soc-adobeStock{background:linear-gradient(135deg,#FA0F00,#C81E1E)}
 .socials a.soc-adobeStock:hover{background:linear-gradient(135deg,#FA0F00,#C81E1E)}
 @media(max-width:560px){.socials{gap:.45rem}.socials a.soc{width:40px;height:40px}}
+/* Adobe Stock original product icon: dark navy tile, red St */
+.socials a.soc-adobeStock{background:#00002B;color:#FF2A1F;border:1px solid rgba(255,42,31,.35)}
+.socials a.soc-adobeStock:hover{background:#00002B;color:#FF2A1F}
+html[data-theme="dark"] .socials a.soc-adobeStock{background:#00002B;color:#FF2A1F}
