@@ -491,7 +491,8 @@
       f("WhatsApp number (digits with country code)", "c-wa", c.whatsapp) +
       f("WhatsApp prefilled greeting", "c-waGreet", c.whatsappGreeting) + "</div>" +
       '<div class="panel"><h2>Social links</h2><div class="grid2">' +
-      f("Instagram URL", "c-ig", c.socials.instagram) + f("Behance URL", "c-be", c.socials.behance) +
+      f("Facebook URL", "c-fb", c.socials.facebook) + f("Instagram URL", "c-ig", c.socials.instagram) +
+      f("Threads URL", "c-th", c.socials.threads) + f("Behance URL", "c-be", c.socials.behance) +
       f("LinkedIn URL", "c-li", c.socials.linkedin) + f("GitHub URL", "c-gh", c.socials.github) + "</div></div>" +
       '<div class="panel"><h2>Contact page wording</h2><div class="grid2">' +
       f("Heading line 1", "c-h1", c.pageHeading1) + f("Heading line 2 (gradient)", "c-h2", c.pageHeading2) + "</div>" +
@@ -502,7 +503,7 @@
       c.name = val("c-name"); c.profession = val("c-prof"); c.availability = val("c-avail");
       c.locationLine = val("c-loc"); c.email = val("c-email"); c.phone = val("c-phone");
       c.whatsapp = val("c-wa").replace(/[^\d]/g, ""); c.whatsappGreeting = val("c-waGreet");
-      c.socials = { instagram: val("c-ig"), behance: val("c-be"), linkedin: val("c-li"), github: val("c-gh") };
+      c.socials = { facebook: val("c-fb"), instagram: val("c-ig"), threads: val("c-th"), behance: val("c-be"), linkedin: val("c-li"), github: val("c-gh") };
       c.pageHeading1 = val("c-h1"); c.pageHeading2 = val("c-h2"); c.pageIntro = val("c-intro");
       c.formHeading = val("c-formH"); c.formSub = val("c-formS"); c.privacyLine = val("c-privacy");
       content.settings.brandName = c.name;
@@ -592,14 +593,15 @@
   function renderTheme() {
     var t = content.theme;
     var presets = [
-      ["Violet / Cyan (original)", "#070B14", "#7C3AED", "#22D3EE", "#F4F6FB"],
+      ["Light Gradient (default)", "#F8F7FF", "#7C3AED", "#06B6D4", "#141126"],
+      ["Violet / Cyan (dark)", "#070B14", "#7C3AED", "#22D3EE", "#F4F6FB"],
       ["Emerald / Lime", "#06120C", "#059669", "#A3E635", "#F2FBF5"],
       ["Sunset", "#140A07", "#EA580C", "#FACC15", "#FFF7ED"],
       ["Rose / Violet", "#120714", "#DB2777", "#8B5CF6", "#FDF2F8"],
       ["Ocean", "#04121F", "#2563EB", "#06B6D4", "#EFF6FF"],
       ["Gold / Noir", "#0D0B06", "#B45309", "#F59E0B", "#FFFBEB"]
     ];
-    shell(head("Theme / Colors", "Four colours drive every accent, gradient and glow on all six pages and this panel.") +
+    shell(head("Theme / Colors", "Visitors see the light gradient theme by default and can switch to dark mode themselves. Accent colours drive the gradient in both modes.") +
       '<div class="panel"><div class="grid2">' +
       f("Background", "th-bg", t.bg, "color") + f("Text", "th-text", t.text, "color") +
       f("Accent start", "th-a1", t.accent1, "color") + f("Accent end", "th-a2", t.accent2, "color") + "</div>" +

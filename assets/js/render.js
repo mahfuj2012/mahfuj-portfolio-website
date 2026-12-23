@@ -37,13 +37,20 @@
     instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>',
     behance: '<svg viewBox="0 0 24 24"><path d="M8.2 10.6c.8-.4 1.3-1 1.3-2 0-1.9-1.4-2.6-3.3-2.6H0v12h6.4c2.1 0 4.3-1 4.3-3.5 0-1.4-.7-2.5-2-3l-.5-.9zM2.6 8.1h3c.8 0 1.4.3 1.4 1.2S6.4 10.5 5.6 10.5h-3V8.1zm3.3 7.7H2.6v-3h3.4c1 0 1.7.5 1.7 1.5s-.8 1.5-1.8 1.5zM21.6 8h-5.4v1.7h5.4V8zM18.9 10.3c-3 0-5 2.1-5 5s2 5.1 5.1 5.1c2.4 0 4-1.1 4.7-3.2h-2.5c-.3.8-1.1 1.2-2.1 1.2-1.4 0-2.3-.8-2.4-2.2h7.2c.3-3.4-1.6-5.9-5-5.9zm-2.2 4c.2-1.2 1-2 2.2-2s2 .8 2.1 2h-4.3z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>',
-    github: '<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>'
+    github: '<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24"><path d="M13.6 21v-6.9h2.3l.35-2.7H13.6V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.56v1.97H8.5v2.7h2.32V21h2.78z"/></svg>',
+    threads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20.2 12.6a8.2 8.2 0 1 1-2.4-5.7"/><path d="M15.8 8.2a3.9 3.9 0 1 0 1.2 3.4c.5 1.9 2.2 2.7 3.9 2"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>',
+    email: '<svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13zm1.7.4L12 11.6l7.3-5.7H4.7zM19 8.2l-7 5.5-7-5.5V18h14V8.2z"/></svg>'
   };
+  var SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", threads: "Threads", behance: "Behance", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", email: "Email" };
   function socials(c) {
     var s = c.contact.socials || {}, out = "";
-    ["instagram", "behance", "linkedin", "github"].forEach(function (k) {
-      if (s[k]) out += '<a href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + SOCIAL_ICONS[k] + "</a>";
+    ["facebook", "instagram", "threads", "behance", "linkedin", "github"].forEach(function (k) {
+      if (s[k]) out += '<a class="soc soc-' + k + '" href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + SOCIAL_LABELS[k] + '" title="' + SOCIAL_LABELS[k] + '">' + SOCIAL_ICONS[k] + "</a>";
     });
+    if (c.contact.whatsapp) out += '<a class="soc soc-whatsapp" href="' + waLink(c) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + SOCIAL_ICONS.whatsapp + "</a>";
+    if (c.contact.email) out += '<a class="soc soc-email" href="mailto:' + esc(c.contact.email) + '" aria-label="Email" title="Email">' + SOCIAL_ICONS.email + "</a>";
     return out;
   }
   function waLink(c) {
@@ -54,6 +61,8 @@
     var logo = c.settings.logoImage ? '<img src="' + esc(c.settings.logoImage) + '" alt="">' : esc(c.settings.logoInitials || "M");
     return '<header class="site"><div class="wrap nav">' +
       '<a class="brand" href="index.html"><span class="logo">' + logo + "</span>" + esc(c.settings.brandName) + "</a>" +
+      '<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">' +
+      '<span class="tt-sun" aria-hidden="true">☀</span><span class="tt-moon" aria-hidden="true">☾</span></button>' +
       '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>' +
       '<nav class="nav-links" id="navLinks">' +
       NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' class="active"' : "") + ">" + n[1] + "</a>"; }).join("") +
@@ -88,8 +97,10 @@
   function serviceCard(c, s, full) {
     var visual = "";
     if (s.flagship && s.visual === "beforeafter") {
+      // Final creative only here. The Before/After comparison lives inside
+      // My Work, where a visitor opens a piece to inspect the proof.
       var w = c.work.filter(function (x) { return x.beforeImage && x.published; })[0];
-      if (w) visual = '<div class="card-visual">' + baSlider(w.beforeImage, w.image, s.name) + "</div>";
+      if (w) visual = '<div class="card-visual final-visual"><img src="' + esc(w.image) + '" alt="' + esc(w.title) + '"><span class="final-chip">✦ Final Creative</span><span class="final-shine"></span></div>';
     } else if (s.flagship && s.visual === "video") {
       var vw = c.work.filter(function (x) { return x.video && x.published; })[0];
       visual = '<div class="card-visual"><div class="video-ph">' + (vw ? '<video muted loop playsinline preload="metadata" src="' + esc(vw.video) + '"></video>' : "") + '<span class="play">▶</span></div></div>';
@@ -157,16 +168,26 @@
       var pub = publishedWork(c);
       var testi = c.testimonials.filter(function (t) { return t.published; });
       var marqueeItems = c.home.marquee.concat(c.home.marquee).map(function (m) { return "<span>" + esc(m) + " <b>✦</b></span>"; }).join("");
-      return '<section class="wrap hero"><div class="hero-grid"><div>' +
+      var mini1 = feat[1] || feat[0], mini2 = feat[2] || feat[0];
+      return '<section class="wrap hero creative-hero"><span class="hero-blob b1" aria-hidden="true"></span><span class="hero-blob b2" aria-hidden="true"></span><span class="hero-blob b3" aria-hidden="true"></span>' +
+        '<div class="hero-grid"><div class="hero-copy">' +
         '<span class="pill"><span class="dot"></span>' + esc(c.contact.availability) + "</span>" +
-        "<h1><span class=\"line\"><span>" + esc(first) + '</span></span><span class="line"><span>' + esc(last) + "</span></span></h1>" +
+        '<p class="hero-hello">Hello, I\'m</p>' +
+        "<h1><span class=\"line\"><span>" + esc(first) + '</span></span><span class="line grad-line"><span>' + esc(last) + "</span></span></h1>" +
         '<p class="profession">' + esc(c.contact.profession) + '</p>' +
-        '<p class="rotator" data-rotator="' + esc(JSON.stringify(c.home.specialities)) + '"><span class="word">' + esc(c.home.specialities[0] || "") + "</span></p>" +
+        '<p class="rotator" data-rotator="' + esc(JSON.stringify(c.home.specialities)) + '"><span class="rot-dot"></span><span class="word">' + esc(c.home.specialities[0] || "") + "</span></p>" +
         '<p class="tagline">“' + accentize(c.home.tagline, c.home.taglineAccent) + '”</p>' +
         '<p class="intro">' + esc(c.home.intro) + "</p>" +
-        '<div class="hero-btns"><a class="btn btn-primary magnetic" href="work.html">View My Work</a><a class="btn btn-ghost magnetic" href="contact.html">Hire Me</a></div>' +
-        '<div class="socials">' + socials(c) + "</div></div>" +
-        '<div class="portrait-wrap"><div class="portrait" data-tilt><img src="' + esc(c.settings.portrait) + '" alt="' + esc(c.contact.name) + '"></div>' +
+        '<div class="hero-btns"><a class="btn btn-primary magnetic" href="work.html">View My Work ✦</a><a class="btn btn-ghost magnetic" href="contact.html">Hire Me</a></div>' +
+        '<div class="hero-socials"><span>Follow me</span><div class="socials">' + socials(c) + "</div></div></div>" +
+        '<div class="portrait-wrap visual-stage"><span class="stage-arch" aria-hidden="true"></span><span class="stage-ring" aria-hidden="true"></span>' +
+        '<div class="portrait" data-tilt><img src="' + esc(c.settings.portrait) + '" alt="' + esc(c.contact.name) + '"><span class="portrait-shine" aria-hidden="true"></span></div>' +
+        (mini1 ? '<figure class="mini-work mw1"><img src="' + esc(mini1.image) + '" alt=""><figcaption>' + esc(mini1.serviceTag || "Product Visual") + "</figcaption></figure>" : "") +
+        (mini2 ? '<figure class="mini-work mw2"><img src="' + esc(mini2.image) + '" alt=""><figcaption>' + esc(mini2.serviceTag || "Social Creative") + "</figcaption></figure>" : "") +
+        '<span class="hero-chip chip-a"><i></i>AI Product Photography</span>' +
+        '<span class="hero-chip chip-b"><i></i>Social Media Ads</span>' +
+        '<span class="hero-chip chip-c"><i></i>Brand Visuals</span>' +
+        '<span class="spin-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="badgeCircle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#badgeCircle">GRAPHIC DESIGNER • AI VISUALS • SOCIAL ADS • </textPath></text></svg><b>✦</b></span>' +
         '<div class="float-card one"><b>' + esc(c.home.floatCard1Value) + "</b><small>" + esc(c.home.floatCard1Label) + "</small></div>" +
         '<div class="float-card two"><b>' + esc(c.home.floatCard2Value) + "</b><small>" + esc(c.home.floatCard2Label) + "</small></div></div></div>" +
         '<div class="scroll-hint"><span>Scroll ↓</span></div></section>' +
@@ -266,7 +287,7 @@
         field("cf-service", "Service Needed *", '<select id="cf-service" name="service"><option value="">Choose a service…</option>' + opts + "</select>", "Please choose a service.") +
         '<div class="field"><label>Product Photo (optional)</label><div class="drop" id="photoDrop" tabindex="0" role="button" aria-label="Upload product photo">📷 Drag &amp; drop your product photo here, or click to browse<br><small>One clear photo is enough for an accurate quote. JPG / PNG / WebP.</small></div>' +
         '<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>' +
-        '<input id="cf-photo-link" name="photoLink" placeholder="…or paste a link to your product / listing" style="margin-top:.7rem;width:100%;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:13px;color:var(--text);padding:.85rem 1rem;font-family:inherit"></div>' +
+        '<input id="cf-photo-link" name="photoLink" placeholder="…or paste a link to your product / listing" style="margin-top:.7rem;width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:13px;color:var(--text);padding:.85rem 1rem;font-family:inherit"></div>' +
         field("cf-message", "Your Message *", '<textarea id="cf-message" name="message" placeholder="Tell me about your product, where you sell it, and what you need — poster, video, listing set, full campaign…"></textarea>', "Please write at least 10 characters.") +
         '<div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<button class="btn btn-primary magnetic" type="submit" id="sendBtn" style="width:100%;justify-content:center">Send Message</button>' +

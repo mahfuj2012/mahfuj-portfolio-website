@@ -8,12 +8,17 @@
   var content = window.DEFAULT_CONTENT;
   var app = document.getElementById("app");
 
+  // Visitor colour mode: light by default, dark only if the visitor chose it.
+  // Admin accent colours still drive the gradient in both modes; the mode
+  // itself owns background/text so an old saved dark theme cannot force dark.
+  try {
+    document.documentElement.setAttribute("data-theme",
+      localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
   function applyTheme(c) {
     var t = c.theme || {}, r = document.documentElement.style;
-    if (t.bg) r.setProperty("--bg", t.bg);
     if (t.accent1) r.setProperty("--accent1", t.accent1);
     if (t.accent2) r.setProperty("--accent2", t.accent2);
-    if (t.text) r.setProperty("--text", t.text);
     if (c.settings && c.settings.siteTitle && page === "home") document.title = c.settings.siteTitle;
     if (c.settings && c.settings.favicon) {
       var link = document.querySelector('link[rel="icon"]') || document.createElement("link");
@@ -40,6 +45,22 @@
 
   /* ---------- interactions (re-queried after every render) ---------- */
   function wire() {
+    var themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      var syncThemeBtn = function () {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+        themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeBtn.title = dark ? "Light mode" : "Dark mode";
+      };
+      syncThemeBtn();
+      themeBtn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+        syncThemeBtn();
+      });
+    }
     var burger = document.getElementById("burger"), nav = document.getElementById("navLinks");
     if (burger && nav) burger.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
@@ -384,7 +405,7 @@
   fetch("/api/content", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (saved) {
-      if (saved && saved.content && Number(saved.content.version || 0) !== Number(content.version || 0)) {
+      if (saved && saved.content) {
         content = mergeDefaults(saved.content);
         render();
       }

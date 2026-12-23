@@ -16,7 +16,7 @@
       footerSummary: "AI-driven product visuals and social media advertising for brands and online sellers worldwide.",
       portrait: "assets/img/portrait.jpg"
     },
-    theme: { bg: "#070B14", accent1: "#7C3AED", accent2: "#22D3EE", text: "#F4F6FB" },
+    theme: { bg: "#F8F7FF", accent1: "#7C3AED", accent2: "#06B6D4", text: "#141126" },
     contact: {
       name: "Mahfuj Ahmed",
       profession: "Graphic Designer — AI Product Visuals & Social Media Advertising",
@@ -27,7 +27,9 @@
       locationLine: "Based in Dhaka, Bangladesh — working with clients worldwide",
       availability: "Available for freelance projects",
       socials: {
+        facebook: "https://facebook.com/mahfujahmed1220",
         instagram: "https://instagram.com/mahfuj_mahin",
+        threads: "https://www.threads.net/@mahfuj_mahin",
         behance: "https://behance.net/mdmahfuj9",
         linkedin: "",
         github: "https://github.com/mahfuj2012"
@@ -44,8 +46,8 @@
       taglineAccent: "designed to sell",
       specialities: ["AI Product Photography", "AI Product Videos", "E-commerce Product Visuals", "AI Fashion Photography", "Logo & Brand Identity", "AI-Driven Websites"],
       intro: "I help brands and online sellers turn ordinary product photos into premium, scroll-stopping visuals. Using AI image generation guided by real design craft — typography, composition and colour — I create product advertising, promotional video ads, model shoots, social media creatives, brand visuals and full websites that make people stop, look and buy.",
-      floatCard1Value: "7", floatCard1Label: "Design Categories",
-      floatCard2Value: "Before / After", floatCard2Label: "Included With Every Design",
+      floatCard1Value: "11", floatCard1Label: "Core Services",
+      floatCard2Value: "AI + Design", floatCard2Label: "Product Visuals & Social Ads",
       statsOn: true,
       stats: [
         { value: "7", label: "Design Categories" },
