@@ -186,7 +186,7 @@
     if (!sites.length) return "";
     return '<section class="wrap sec"><div class="sec-head reveal"><span class="eyebrow">Proof, Not Promises</span>' +
       '<h2>Live websites I <span class="grad-text">designed &amp; built</span></h2>' +
-      "<p>These are real, live websites — not mockups of imaginary clients. Open any of them, use it on your phone, and imagine your business looking this professional. Your website can be next.</p></div>" +
+      "<p>These are real, live websites — every one designed &amp; built by me with <b>AI vibe coding</b>, directed, reviewed and polished by hand. Not mockups of imaginary clients: open any of them, use it on your phone, and imagine your business looking this professional. Your website can be next.</p></div>" +
       '<div class="work-grid">' + sites.map(function (w) { return workCard(w, pub.indexOf(w)); }).join("") + "</div></section>";
   }
   function reviewSection(c) {
@@ -269,7 +269,7 @@
     },
     services: function (c) {
       return pageHead("Services", "What I Do", 'Services built to<br><span class="grad-text">sell your product</span>',
-        "Send me one clear photo of your product and I will turn it into premium visuals — posters, videos, listing images and full campaigns — using AI generation guided by real design craft. Every design is delivered with a Before/After comparison, so you can see exactly what changed, and the final files arrive ready to post, list or advertise. " + c.contact.locationLine + ".") +
+        "Send me one clear photo of your product and I will turn it into premium visuals — posters, videos, listing images and full campaigns — using AI generation guided by real design craft. Websites and UI/UX are designed & built with AI vibe coding, directed and polished by me. Every design is delivered with a Before/After comparison, so you can see exactly what changed, and the final files arrive ready to post, list or advertise. " + c.contact.locationLine + ".") +
         '<section class="wrap"><div class="steps reveal">' +
         ["Send your product photo", "Concept & design", "Review & revision", "Final files + Before/After"].map(function (s, i) {
           return '<div class="step"><b>0' + (i + 1) + "</b>" + esc(s) + "</div>";
@@ -282,7 +282,7 @@
     work: function (c) {
       var pub = publishedWork(c);
       return pageHead("My Work", "Selected Work", 'Work that makes products<br><span class="grad-text">impossible to ignore</span>',
-        "Every piece here started as an ordinary product photo. I rebuild it with AI generation guided by real design craft — typography, composition and colour — into posters, listing images, videos and campaigns made to sell. Open any piece to see it full-size; where a Before image is included, drag the slider to compare.") +
+        "Every piece here started as an ordinary product photo. I rebuild it with AI generation guided by real design craft — typography, composition and colour — into posters, listing images, videos and campaigns made to sell. The live websites below were designed & built with AI vibe coding, human-directed and polished. Open any piece to see it full-size; where a Before image is included, drag the slider to compare.") +
         '<section class="wrap sec">' +
         (pub.length ? '<div class="work-grid">' + pub.map(function (w, i) { return workCard(w, i); }).join("") + "</div>"
           : '<div class="empty reveal"><div class="q">✦</div><h3>New work is being prepared.</h3><p>Fresh pieces are on the way. Start a project and your product could be the first one featured here.</p><a class="btn btn-primary" href="contact.html">Start a Project</a></div>') +

@@ -51,6 +51,10 @@
         if (!d) return svc;
         var merged = Object.assign({}, d, svc);
         if (!svc.visualImage && d.visualImage) merged.visualImage = d.visualImage;
+        if ((saved.version || 0) < 3 && (svc.slug === "ui-ux-design" || svc.slug === "ai-full-stack-website")) {
+          merged.description = d.description; merged.included = d.included;
+          merged.chips = d.chips; merged.packages = d.packages; merged.footerNote = d.footerNote;
+        }
         if (!svc.packages && d.packages) {
           merged.packages = d.packages;
           if (!svc.footerNote || svc.footerNote === "Pricing on request") merged.footerNote = d.footerNote;
@@ -65,6 +69,14 @@
       out.work.forEach(function (w) { have[w.id] = true; });
       var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^site-/.test(w.id) && !have[w.id]; });
       if (fresh.length) out.work = fresh.concat(out.work);
+      if ((saved.version || 0) < 3) {
+        var defWork = {};
+        window.DEFAULT_CONTENT.work.forEach(function (w) { defWork[w.id] = w; });
+        out.work = out.work.map(function (w) {
+          if (/^site-/.test(w.id) && defWork[w.id]) return Object.assign({}, w, { description: defWork[w.id].description });
+          return w;
+        });
+      }
     }
     return out;
   }
