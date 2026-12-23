@@ -519,3 +519,6 @@ html[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(236,72
 .hero-btns .btn-primary{position:relative;overflow:hidden}
 .hero-btns .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 66%);transform:translateX(-140%);animation:shine 4.8s ease-in-out infinite}
 @media(max-width:640px){.sp4,.sp5{display:none}.sparkle{font-size:1.05rem}}
+.socials a.soc-adobeStock{background:linear-gradient(135deg,#FA0F00,#C81E1E)}
+.socials a.soc-adobeStock:hover{background:linear-gradient(135deg,#FA0F00,#C81E1E)}
+@media(max-width:560px){.socials{gap:.45rem}.socials a.soc{width:40px;height:40px}}
