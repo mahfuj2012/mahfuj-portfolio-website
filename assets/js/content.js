@@ -31,6 +31,7 @@
         instagram: "https://instagram.com/mahfuj_mahin",
         threads: "https://www.threads.net/@mahfuj_mahin",
         behance: "https://behance.net/mdmahfuj9",
+        adobeStock: "https://stock.adobe.com/contributor/212151010/Mahfuj",
         linkedin: "",
         github: "https://github.com/mahfuj2012"
       },

@@ -36,6 +36,7 @@
   var SOCIAL_ICONS = {
     instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>',
     behance: '<svg viewBox="0 0 24 24"><path d="M8.2 10.6c.8-.4 1.3-1 1.3-2 0-1.9-1.4-2.6-3.3-2.6H0v12h6.4c2.1 0 4.3-1 4.3-3.5 0-1.4-.7-2.5-2-3l-.5-.9zM2.6 8.1h3c.8 0 1.4.3 1.4 1.2S6.4 10.5 5.6 10.5h-3V8.1zm3.3 7.7H2.6v-3h3.4c1 0 1.7.5 1.7 1.5s-.8 1.5-1.8 1.5zM21.6 8h-5.4v1.7h5.4V8zM18.9 10.3c-3 0-5 2.1-5 5s2 5.1 5.1 5.1c2.4 0 4-1.1 4.7-3.2h-2.5c-.3.8-1.1 1.2-2.1 1.2-1.4 0-2.3-.8-2.4-2.2h7.2c.3-3.4-1.6-5.9-5-5.9zm-2.2 4c.2-1.2 1-2 2.2-2s2 .8 2.1 2h-4.3z"/></svg>',
+    adobeStock: '<svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing="-.5">St</text></svg>',
     linkedin: '<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>',
     github: '<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>',
     facebook: '<svg viewBox="0 0 24 24"><path d="M13.6 21v-6.9h2.3l.35-2.7H13.6V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.56v1.97H8.5v2.7h2.32V21h2.78z"/></svg>',
@@ -43,10 +44,10 @@
     whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>',
     email: '<svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13zm1.7.4L12 11.6l7.3-5.7H4.7zM19 8.2l-7 5.5-7-5.5V18h14V8.2z"/></svg>'
   };
-  var SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", threads: "Threads", behance: "Behance", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", email: "Email" };
+  var SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", threads: "Threads", behance: "Behance", adobeStock: "Adobe Stock", linkedin: "LinkedIn", github: "GitHub", whatsapp: "WhatsApp", email: "Email" };
   function socials(c) {
     var s = c.contact.socials || {}, out = "";
-    ["facebook", "instagram", "threads", "behance", "linkedin", "github"].forEach(function (k) {
+    ["facebook", "instagram", "threads", "behance", "adobeStock", "linkedin", "github"].forEach(function (k) {
       if (s[k]) out += '<a class="soc soc-' + k + '" href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + SOCIAL_LABELS[k] + '" title="' + SOCIAL_LABELS[k] + '">' + SOCIAL_ICONS[k] + "</a>";
     });
     if (c.contact.whatsapp) out += '<a class="soc soc-whatsapp" href="' + waLink(c) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + SOCIAL_ICONS.whatsapp + "</a>";

@@ -492,7 +492,7 @@
       f("WhatsApp prefilled greeting", "c-waGreet", c.whatsappGreeting) + "</div>" +
       '<div class="panel"><h2>Social links</h2><div class="grid2">' +
       f("Facebook URL", "c-fb", c.socials.facebook) + f("Instagram URL", "c-ig", c.socials.instagram) +
-      f("Threads URL", "c-th", c.socials.threads) + f("Behance URL", "c-be", c.socials.behance) +
+      f("Threads URL", "c-th", c.socials.threads) + f("Behance URL", "c-be", c.socials.behance) + f("Adobe Stock URL", "c-as", c.socials.adobeStock) +
       f("LinkedIn URL", "c-li", c.socials.linkedin) + f("GitHub URL", "c-gh", c.socials.github) + "</div></div>" +
       '<div class="panel"><h2>Contact page wording</h2><div class="grid2">' +
       f("Heading line 1", "c-h1", c.pageHeading1) + f("Heading line 2 (gradient)", "c-h2", c.pageHeading2) + "</div>" +
@@ -503,7 +503,7 @@
       c.name = val("c-name"); c.profession = val("c-prof"); c.availability = val("c-avail");
       c.locationLine = val("c-loc"); c.email = val("c-email"); c.phone = val("c-phone");
       c.whatsapp = val("c-wa").replace(/[^\d]/g, ""); c.whatsappGreeting = val("c-waGreet");
-      c.socials = { facebook: val("c-fb"), instagram: val("c-ig"), threads: val("c-th"), behance: val("c-be"), linkedin: val("c-li"), github: val("c-gh") };
+      c.socials = { facebook: val("c-fb"), instagram: val("c-ig"), threads: val("c-th"), behance: val("c-be"), adobeStock: val("c-as"), linkedin: val("c-li"), github: val("c-gh") };
       c.pageHeading1 = val("c-h1"); c.pageHeading2 = val("c-h2"); c.pageIntro = val("c-intro");
       c.formHeading = val("c-formH"); c.formSub = val("c-formS"); c.privacyLine = val("c-privacy");
       content.settings.brandName = c.name;
