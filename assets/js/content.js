@@ -35,7 +35,7 @@
       locationLine: "Based in Dhaka, Bangladesh — working with clients worldwide",
       availability: "Available for freelance projects",
       socials: {
-        facebook: "https://facebook.com/mahfujahmed1220",
+        facebook: "https://www.facebook.com/mahfujvisuals",
         instagram: "https://instagram.com/mahfuj_mahin",
         threads: "https://www.threads.net/@mahfuj_mahin",
         behance: "https://behance.net/mdmahfuj9",

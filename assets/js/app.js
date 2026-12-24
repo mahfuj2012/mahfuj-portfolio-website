@@ -41,6 +41,8 @@
     });
     if (saved.contact && saved.contact.socials) out.contact.socials = Object.assign({}, window.DEFAULT_CONTENT.contact.socials, saved.contact.socials);
       Object.keys(window.DEFAULT_CONTENT.contact.socials).forEach(function (k) { if (!out.contact.socials[k]) out.contact.socials[k] = window.DEFAULT_CONTENT.contact.socials[k]; });
+    // Mahfuj Visuals Page replaced the personal profile link (2026-12-24).
+    if (out.contact.socials.facebook && out.contact.socials.facebook.indexOf("mahfujahmed1220") > -1) out.contact.socials.facebook = window.DEFAULT_CONTENT.contact.socials.facebook;
     // Upgrade path: older saved content gains new default fields (service
     // visuals/packages, live-website work items) without losing admin edits.
     if (Array.isArray(out.services)) {
