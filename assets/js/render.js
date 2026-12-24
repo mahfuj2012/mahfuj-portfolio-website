@@ -168,6 +168,7 @@
       (w.concept ? '<span class="badge">CONCEPT SAMPLE</span>' : "") +
       (w.link ? '<span class="badge live-b">● LIVE WEBSITE</span>' : "") +
       (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "") +
+      (w.boardImage ? '<span class="badge play-b">BEFORE → AFTER</span>' : "") +
       '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"><span class="zoom">🔍</span></span>' +
       '<span class="work-body" style="display:block"><h3>' + esc(w.title) + "</h3><p>" + esc(w.description) + "</p>" +
       '<span class="work-meta">' +

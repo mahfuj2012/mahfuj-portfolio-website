@@ -63,7 +63,7 @@
     if (Array.isArray(out.work)) {
       var have = {};
       out.work.forEach(function (w) { have[w.id] = true; });
-      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^site-/.test(w.id) && !have[w.id]; });
+      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^(site-|mv-)/.test(w.id) && !have[w.id]; });
       if (fresh.length) out.work = fresh.concat(out.work);
       if ((saved.version || 0) < 3) {
         var defWork = {};

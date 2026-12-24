@@ -69,7 +69,7 @@
     if (Array.isArray(out.work)) {
       var have = {};
       out.work.forEach(function (w) { have[w.id] = true; });
-      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^site-/.test(w.id) && !have[w.id]; });
+      var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^(site-|mv-)/.test(w.id) && !have[w.id]; });
       if (fresh.length) out.work = fresh.concat(out.work);
       if ((saved.version || 0) < 3) {
         var defWork = {};
@@ -279,6 +279,9 @@
     var media = document.getElementById("vMedia");
     if (w.video && /\.mp4($|\?)/i.test(w.video)) {
       media.innerHTML = '<video controls autoplay muted loop playsinline src="' + window.SiteRender.esc(w.video) + '"></video>';
+    } else if (w.boardImage) {
+      // Before/After artboard presentation: original product -> final ad, same size.
+      media.innerHTML = '<img class="main" src="' + window.SiteRender.esc(w.boardImage) + '" alt="' + window.SiteRender.esc(w.title) + ' — Before and After">';
     } else if (w.beforeImage) {
       media.innerHTML = window.SiteRender.baSlider(w.beforeImage, w.image, w.title);
       var ba = media.querySelector("[data-ba]");
