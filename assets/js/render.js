@@ -163,13 +163,20 @@
       '<div class="svc-grid">' + rest.map(function (s) { return serviceCard(c, s, full); }).join("") + "</div>";
   }
   function workCard(w, i) {
+    var splitVideo = w.video && w.beforeImage;
+    var thumb = splitVideo
+      ? '<span class="ba-video-split">' +
+        '<span class="bvs-half"><img src="' + esc(w.beforeImage) + '" alt="' + esc(w.title) + ' — before" loading="lazy"><em>BEFORE</em></span>' +
+        '<span class="bvs-half"><video class="card-auto-video" muted loop playsinline preload="metadata" poster="' + esc(w.image) + '" src="' + esc(w.video) + '"></video><em class="bvs-after">AFTER ▶</em></span>' +
+        '</span>'
+      : '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">';
     return '<button type="button" class="work-card reveal" data-work="' + i + '" aria-label="Open ' + esc(w.title) + '">' +
       '<span class="work-thumb" style="display:block">' +
       (w.concept ? '<span class="badge">CONCEPT SAMPLE</span>' : "") +
       (w.link ? '<span class="badge live-b">● LIVE WEBSITE</span>' : "") +
-      (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "") +
+      (splitVideo ? '<span class="badge play-b">BEFORE → AFTER ▶</span>' : (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "")) +
       (w.boardImage ? '<span class="badge play-b">BEFORE → AFTER</span>' : "") +
-      '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy"><span class="zoom">🔍</span></span>' +
+      thumb + '<span class="zoom">🔍</span></span>' +
       '<span class="work-body" style="display:block"><h3>' + esc(w.title) + "</h3><p>" + esc(w.description) + "</p>" +
       '<span class="work-meta">' +
       (w.showTag && w.serviceTag ? '<span class="tag">' + esc(w.serviceTag) + "</span>" : "") +

@@ -223,6 +223,17 @@
       ba.addEventListener("pointerup", function () { down = false; });
     });
 
+    // before/after card videos: autoplay when scrolled into view, pause when out
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.play().catch(function () {}); }
+          else { e.target.pause(); }
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll(".card-auto-video").forEach(function (v) { vio.observe(v); });
+    }
+
     // hover video previews
     document.querySelectorAll(".video-ph video").forEach(function (v) {
       var host = v.closest(".card") || v.parentElement;
@@ -277,7 +288,14 @@
     var w = viewerState.list[viewerState.idx];
     if (!w) return;
     var media = document.getElementById("vMedia");
-    if (w.video && /\.mp4($|\?)/i.test(w.video)) {
+    if (w.video && /\.mp4($|\?)/i.test(w.video) && w.beforeImage) {
+      // Before image beside the After video, autoplaying.
+      media.innerHTML = '<div class="viewer-ba-video">' +
+        '<figure><img src="' + window.SiteRender.esc(w.beforeImage) + '" alt="' + window.SiteRender.esc(w.title) + ' — before"><figcaption>BEFORE</figcaption></figure>' +
+        '<span class="vbv-arrow">→</span>' +
+        '<figure><video controls autoplay muted loop playsinline poster="' + window.SiteRender.esc(w.image) + '" src="' + window.SiteRender.esc(w.video) + '"></video><figcaption class="vbv-after">AFTER ▶</figcaption></figure>' +
+        '</div>';
+    } else if (w.video && /\.mp4($|\?)/i.test(w.video)) {
       media.innerHTML = '<video controls autoplay muted loop playsinline src="' + window.SiteRender.esc(w.video) + '"></video>';
     } else if (w.boardImage) {
       // Before/After artboard presentation: original product -> final ad, same size.
