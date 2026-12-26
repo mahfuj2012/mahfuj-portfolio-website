@@ -334,8 +334,8 @@
     var linkBox = document.getElementById("vLink");
     if (linkBox) {
       linkBox.innerHTML = w.link
-        ? '<a class="btn btn-primary btn-sm" href="' + window.SiteRender.esc(w.link) + '" target="_blank" rel="noopener">Visit Live Website ↗</a>' +
-          ' <a class="btn btn-ghost btn-sm" href="contact.html?service=' + (w.serviceTag === "UI/UX Design" ? "ui-ux-design" : "ai-full-stack-website") + '">I Want a Website Like This</a>'
+        ? '<a class="btn btn-primary btn-sm" href="' + window.SiteRender.esc(w.link) + '" target="_blank" rel="noopener">' + window.SiteRender.esc(w.linkLabel || "Visit Live Website ↗") + '</a>' +
+          ' <a class="btn btn-ghost btn-sm" href="contact.html?service=' + (w.serviceTag === "UI/UX Design" ? "ui-ux-design" : "ai-full-stack-website") + '">' + window.SiteRender.esc(w.ctaLabel || "I Want a Website Like This") + '</a>'
         : "";
     }
     renderViewerComments(w);

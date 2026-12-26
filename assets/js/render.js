@@ -173,7 +173,7 @@
     return '<button type="button" class="work-card reveal" data-work="' + i + '" aria-label="Open ' + esc(w.title) + '">' +
       '<span class="work-thumb" style="display:block">' +
       (w.concept ? '<span class="badge">CONCEPT SAMPLE</span>' : "") +
-      (w.link ? '<span class="badge live-b">● LIVE WEBSITE</span>' : "") +
+      (w.link ? '<span class="badge live-b">' + esc(w.linkBadge || '● LIVE WEBSITE') + '</span>' : "") +
       (splitVideo ? '<span class="badge play-b">BEFORE → AFTER ▶' + (w.gallery && w.gallery.length > 1 ? ' • ' + w.gallery.length + ' ADS' : '') + '</span>' : (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "")) +
       (w.boardImage ? '<span class="badge play-b">BEFORE → AFTER' + (w.gallery && w.gallery.length > 1 ? ' • ' + w.gallery.length + ' ADS' : '') + '</span>' : "") +
       (!w.video && !w.boardImage && w.gallery && w.gallery.length > 1 ? '<span class="badge play-b">' + w.gallery.length + ' DESIGNS</span>' : "") +
