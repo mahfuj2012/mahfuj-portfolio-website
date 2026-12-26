@@ -36,7 +36,7 @@
       availability: "Available for freelance projects",
       socials: {
         facebook: "https://www.facebook.com/mahfujvisuals",
-        instagram: "https://instagram.com/mahfuj_mahin",
+        instagram: "https://www.instagram.com/mahfujvisuals",
         threads: "https://www.threads.net/@mahfuj_mahin",
         behance: "https://behance.net/mdmahfuj9",
         adobeStock: "https://stock.adobe.com/contributor/212151010/Mahfuj",
