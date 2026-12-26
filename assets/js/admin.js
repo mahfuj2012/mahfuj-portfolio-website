@@ -68,6 +68,11 @@
       // NIVEA board fix (2026-12-26): saved content gains the proper
       // Before/After board so the main design is never slider-cropped.
       var defNivea = window.DEFAULT_CONTENT.work.filter(function (w) { return w.id === "work-001"; })[0];
+      var defWatch = window.DEFAULT_CONTENT.work.filter(function (w) { return w.id === "mv-32-watch-compositing"; })[0];
+      if (defWatch) out.work = out.work.map(function (w) {
+        if (w.id !== "mv-32-watch-compositing") return w;
+        return Object.assign({}, w, { description: defWatch.description, gallery: defWatch.gallery, serviceTag: defWatch.serviceTag, showTag: true });
+      });
       if (defNivea) out.work = out.work.map(function (w) {
         if (w.id !== "work-001") return w;
         return Object.assign({}, w, { title: defNivea.title, description: defNivea.description, beforeImage: defNivea.beforeImage, boardImage: defNivea.boardImage, showTag: true });
