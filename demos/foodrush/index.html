@@ -1,0 +1,1365 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodRush food delivery app UI/UX concept presentation by Mahfuj Visuals. AI-driven creation, human-directed and polished.">
+  <title>FoodRush — UI/UX Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFF8F0;
+      color: #171717;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .board {
+      display: flex;
+      width: 1920px;
+      height: 1080px;
+      background-color: #FFF8F0;
+    }
+
+    /* ============================================================
+       LEFT BRAND PANEL (30% = 576px)
+    ============================================================ */
+    .brand-panel {
+      width: 576px;
+      height: 1080px;
+      background-color: #171717;
+      color: #FFFFFF;
+      padding: 88px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-top {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background-color: #242424;
+      border: 1.5px solid #333333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-name {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .brand-tagline {
+      font-size: 17px;
+      font-weight: 400;
+      color: #A3A3A3;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-divider {
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: #F97316;
+    }
+
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 8px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .feature-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: rgba(249, 115, 22, 0.14);
+      border: 1.5px solid rgba(249, 115, 22, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-label {
+      font-size: 20px;
+      font-weight: 500;
+      color: #F5F5F4;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .journey-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: #222222;
+      border: 1px solid #2E2E2E;
+      font-size: 13px;
+      font-weight: 500;
+      color: #D4D4D4;
+      letter-spacing: 0.02em;
+    }
+
+    .journey-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #F97316;
+    }
+
+    /* ============================================================
+       RIGHT SHOWCASE STAGE (70% = 1344px)
+    ============================================================ */
+    .showcase-stage {
+      width: 1344px;
+      height: 1080px;
+      background-color: #FFF8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 72px;
+      position: relative;
+      perspective: 2200px;
+    }
+
+    .phones-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 54px;
+      width: 100%;
+    }
+
+    /* ============================================================
+       SMARTPHONE MOCKUP FRAME
+    ============================================================ */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .phone-wrap--left {
+      transform: rotateY(4deg) translateY(8px);
+    }
+
+    .phone-wrap--center {
+      transform: translateY(-10px);
+    }
+
+    .phone-wrap--right {
+      transform: rotateY(-4deg) translateY(8px);
+    }
+
+    .phone-frame {
+      width: 344px;
+      height: 736px;
+      border-radius: 48px;
+      background-color: #171717;
+      padding: 12px;
+      box-shadow:
+        0 38px 75px -18px rgba(23, 23, 23, 0.28),
+        0 18px 36px -12px rgba(23, 23, 23, 0.16),
+        inset 0 0 0 2px #383838;
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 37px;
+      background-color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 24px;
+      background-color: #171717;
+      border-radius: 999px;
+      z-index: 30;
+    }
+
+    /* Status bar */
+    .status-bar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #171717;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: #171717;
+      opacity: 0.2;
+      z-index: 30;
+    }
+
+    /* ============================================================
+       PHONE 01 — HOME & DISCOVERY
+    ============================================================ */
+    .p1-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 18px 0;
+      gap: 14px;
+      background-color: #FAFAFA;
+      overflow: hidden;
+    }
+
+    .p1-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .p1-greeting {
+      font-size: 18px;
+      font-weight: 700;
+      color: #171717;
+      line-height: 1.2;
+    }
+
+    .p1-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #737373;
+      margin-top: 2px;
+    }
+
+    .p1-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid #EFEFEF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #F97316;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .p1-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.08);
+    }
+
+    .p1-search-text {
+      font-size: 11.5px;
+      color: #737373;
+      font-weight: 400;
+    }
+
+    .p1-categories {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .cat-chip {
+      padding: 7px 10.5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background-color: #F5F5F4;
+      color: #525252;
+      white-space: nowrap;
+    }
+
+    .cat-chip--active {
+      background-color: #F97316;
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .p1-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #171717;
+      margin-top: 2px;
+    }
+
+    .p1-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .food-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(23, 23, 23, 0.06);
+      border: 1px solid #F0F0EE;
+    }
+
+    .food-card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 128px;
+      overflow: hidden;
+    }
+
+    .food-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #F97316;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+    }
+
+    .food-card-content {
+      padding: 11px 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .food-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #171717;
+      line-height: 1.25;
+    }
+
+    .food-card-price {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #171717;
+      margin-top: 2px;
+    }
+
+    .add-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background-color: #F97316;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.32);
+      flex-shrink: 0;
+    }
+
+    .p1-bottom-nav {
+      height: 62px;
+      background-color: #FFFFFF;
+      border-top: 1px solid #F0F0EE;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 12px 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #737373;
+    }
+
+    .nav-item--active {
+      color: #F97316;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       PHONE 02 — PRODUCT DETAILS & CUSTOMIZATION
+    ============================================================ */
+    .p2-screen {
+      background-color: #FFFFFF;
+    }
+
+    .p2-hero-wrap {
+      position: relative;
+      width: 100%;
+      height: 304px;
+      overflow: hidden;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .p2-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p2-top-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 48px 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .glass-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .p2-status-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .p2-content {
+      flex: 1;
+      padding: 24px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p2-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #171717;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .p2-desc {
+      font-size: 13px;
+      font-weight: 400;
+      color: #737373;
+      line-height: 1.55;
+    }
+
+    .p2-divider {
+      height: 1px;
+      background-color: #F0F0EE;
+      margin: 4px 0;
+    }
+
+    .p2-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p2-control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p2-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #171717;
+    }
+
+    .size-pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .size-pill {
+      flex: 1;
+      height: 40px;
+      border-radius: 999px;
+      background-color: #F5F5F4;
+      color: #525252;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid transparent;
+    }
+
+    .size-pill--active {
+      background-color: #F97316;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background-color: #F5F5F4;
+      border-radius: 999px;
+      padding: 5px 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      color: #171717;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .qty-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #171717;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .p2-bottom-bar {
+      padding: 14px 20px 24px;
+      border-top: 1px solid #F0F0EE;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .p2-price-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p2-price-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #737373;
+    }
+
+    .p2-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #171717;
+      line-height: 1.15;
+    }
+
+    .p2-cta {
+      flex: 1;
+      height: 48px;
+      border-radius: 999px;
+      background-color: #F97316;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.32);
+    }
+
+    /* ============================================================
+       PHONE 03 — ORDER CHECKOUT & TRACKING
+    ============================================================ */
+    .p3-screen {
+      background-color: #FFFFFF;
+    }
+
+    .p3-header {
+      padding: 8px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .p3-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #171717;
+    }
+
+    .p3-header-spacer {
+      width: 34px;
+    }
+
+    .p3-map-card {
+      margin: 0 18px;
+      height: 204px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #F5F5F4;
+      border: 1px solid #EBEBE8;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .p3-body {
+      flex: 1;
+      padding: 18px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tracker-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tracker-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+    }
+
+    .tracker-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-circle--done {
+      background-color: #F97316;
+      color: #FFFFFF;
+    }
+
+    .step-circle--active {
+      background-color: #FFF7ED;
+      border: 2.5px solid #F97316;
+    }
+
+    .step-active-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #F97316;
+    }
+
+    .step-line {
+      width: 2px;
+      height: 24px;
+      background-color: #F97316;
+      margin: 3px 0;
+      border-radius: 999px;
+    }
+
+    .step-text-wrap {
+      padding-top: 2px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #171717;
+      line-height: 1.3;
+    }
+
+    .step-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #737373;
+    }
+
+    .step-title--active {
+      color: #F97316;
+      font-weight: 700;
+    }
+
+    .courier-card {
+      background-color: #F5F5F4;
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .courier-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #E5E5E5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .courier-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .courier-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #171717;
+    }
+
+    .courier-eta {
+      font-size: 11px;
+      font-weight: 500;
+      color: #737373;
+    }
+
+    .p3-cta {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background-color: #F97316;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.32);
+    }
+  </style>
+
+  <style>
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #111111; }
+    .board { position: absolute; left: 0; top: 0; transform-origin: top left; }
+    .demo-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); padding: 10px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(17,17,17,.92); color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.35); font-family: Poppins, -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap; }
+    .demo-bar a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .demo-bar span { color: #fed7aa; font-size: 12px; font-weight: 600; }
+    @media (max-width: 640px) { .demo-bar { gap: 9px; padding: 9px 11px; } .demo-bar a { font-size: 12px; } .demo-bar span { font-size: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- ============================================================
+         LEFT 30% — DEEP CHARCOAL BRAND IDENTITY PANEL
+    ============================================================ -->
+    <aside class="brand-panel">
+      <div class="brand-top">
+        <div class="logo-lockup">
+          <div class="logo-mark">
+            <!-- Rounded-square icon with minimal white fork & dynamic orange speed lines -->
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dynamic orange speed lines -->
+              <path d="M5 15H14" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"></path>
+              <path d="M3 22H12" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"></path>
+              <path d="M7 29H15" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"></path>
+              <!-- Minimal white fork -->
+              <path d="M23 9V17.5C23 19.7091 24.7909 21.5 27 21.5V21.5C29.2091 21.5 31 19.7091 31 17.5V9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M27 9V35" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="brand-title-group">
+            <div class="brand-name">FoodRush</div>
+            <div class="brand-tagline">Hot food, fast to your door</div>
+          </div>
+        </div>
+
+        <div class="brand-divider"></div>
+
+        <div class="brand-features">
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span class="feature-label">Live Order Tracking</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span class="feature-label">One-Tap Reorder</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span class="feature-label">Secure Checkout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        <div class="journey-pill">
+          <span class="journey-dot"></span>
+          <span>Discover Food → Customize Product → Track Order</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         RIGHT 70% — THREE SMARTPHONE MOCKUPS
+    ============================================================ -->
+    <main class="showcase-stage">
+      <div class="phones-row">
+
+        <!-- ========================================================
+             PHONE 01 — HOME & DISCOVERY
+        ======================================================== -->
+        <div class="phone-wrap phone-wrap--left">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="dynamic-island"></div>
+
+              <div class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                    <rect x="0" y="6" width="2.2" height="4" rx="0.6"></rect>
+                    <rect x="3.5" y="4" width="2.2" height="6" rx="0.6"></rect>
+                    <rect x="7" y="2" width="2.2" height="8" rx="0.6"></rect>
+                    <rect x="10.5" y="0" width="2.2" height="10" rx="0.6"></rect>
+                  </svg>
+                  <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+                    <rect x="0.7" y="0.7" width="14.6" height="8.6" rx="2.3" stroke="currentColor" stroke-width="1.2"></rect>
+                    <rect x="2.5" y="2.5" width="11" height="5" rx="1" fill="currentColor"></rect>
+                    <rect x="16.5" y="3.2" width="1.5" height="3.6" rx="0.7" fill="currentColor"></rect>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="p1-body">
+                <div class="p1-header">
+                  <div>
+                    <div class="p1-greeting">Hello, Foodie</div>
+                    <div class="p1-location">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 14.5C8 14.5 13 10.2 13 6.2C13 3.4 10.8 1.2 8 1.2C5.2 1.2 3 3.4 3 6.2C3 10.2 8 14.5 8 14.5Z" stroke="#F97316" stroke-width="1.6"></path>
+                        <circle cx="8" cy="6.2" r="1.7" fill="#F97316"></circle>
+                      </svg>
+                      <span>Deliver to: Home</span>
+                    </div>
+                  </div>
+                  <div class="p1-header-actions">
+                    <div class="icon-circle-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#171717" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#171717" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                      <span class="notif-dot"></span>
+                    </div>
+                    <div class="icon-circle-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="8" r="4" stroke="#171717" stroke-width="1.8"></circle>
+                        <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke="#171717" stroke-width="1.8" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p1-search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="#F97316" stroke-width="2"></circle>
+                    <path d="M20 20l-3.5-3.5" stroke="#F97316" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="p1-search-text">Search burgers, pizza, sushi…</span>
+                </div>
+
+                <div class="p1-categories">
+                  <span class="cat-chip">All</span>
+                  <span class="cat-chip cat-chip--active">Burger</span>
+                  <span class="cat-chip">Pizza</span>
+                  <span class="cat-chip">Sushi</span>
+                  <span class="cat-chip">Dessert</span>
+                </div>
+
+                <div class="p1-section-title">Featured</div>
+
+                <div class="p1-cards">
+                  <!-- Card 1 -->
+                  <div class="food-card">
+                    <div class="food-card-img-wrap">
+                      <img src="images/image_1.png" alt="Smash Burger Combo" class="food-card-img">
+                      <span class="popular-badge">Popular</span>
+                    </div>
+                    <div class="food-card-content">
+                      <div>
+                        <div class="food-card-title">Smash Burger Combo</div>
+                        <div class="food-card-price">$8.99</div>
+                      </div>
+                      <div class="add-circle-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <path d="M8 3.5V12.5M3.5 8H12.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="food-card">
+                    <div class="food-card-img-wrap">
+                      <img src="images/image_2.png" alt="Wood-Fired Pizza" class="food-card-img">
+                    </div>
+                    <div class="food-card-content">
+                      <div>
+                        <div class="food-card-title">Wood-Fired Pizza</div>
+                        <div class="food-card-price">$12.49</div>
+                      </div>
+                      <div class="add-circle-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <path d="M8 3.5V12.5M3.5 8H12.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p1-bottom-nav">
+                <div class="nav-item nav-item--active">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" fill="#F97316"></path>
+                  </svg>
+                  <span>Home</span>
+                </div>
+                <div class="nav-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="#737373" stroke-width="1.8"></circle>
+                    <polygon points="15.5,8.5 13.2,13.2 8.5,15.5 10.8,10.8" stroke="#737373" stroke-width="1.6" stroke-linejoin="round"></polygon>
+                  </svg>
+                  <span>Explore</span>
+                </div>
+                <div class="nav-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="4" width="14" height="16" rx="2.5" stroke="#737373" stroke-width="1.8"></rect>
+                    <path d="M9 9h6M9 13h6M9 17h3.5" stroke="#737373" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <span>Orders</span>
+                </div>
+                <div class="nav-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="#737373" stroke-width="1.8"></circle>
+                    <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke="#737373" stroke-width="1.8" stroke-linecap="round"></path>
+                  </svg>
+                  <span>Profile</span>
+                </div>
+              </div>
+
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             PHONE 02 — PRODUCT DETAILS & CUSTOMIZATION
+        ======================================================== -->
+        <div class="phone-wrap phone-wrap--center">
+          <div class="phone-frame">
+            <div class="phone-screen p2-screen">
+              <div class="dynamic-island"></div>
+
+              <div class="p2-hero-wrap">
+                <img src="images/image_1.png" alt="Smash Burger Combo" class="p2-hero-img">
+
+                <div class="status-bar p2-status-overlay">
+                  <span>9:41</span>
+                  <div class="status-icons">
+                    <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                      <rect x="0" y="6" width="2.2" height="4" rx="0.6"></rect>
+                      <rect x="3.5" y="4" width="2.2" height="6" rx="0.6"></rect>
+                      <rect x="7" y="2" width="2.2" height="8" rx="0.6"></rect>
+                      <rect x="10.5" y="0" width="2.2" height="10" rx="0.6"></rect>
+                    </svg>
+                    <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+                      <rect x="0.7" y="0.7" width="14.6" height="8.6" rx="2.3" stroke="currentColor" stroke-width="1.2"></rect>
+                      <rect x="2.5" y="2.5" width="11" height="5" rx="1" fill="currentColor"></rect>
+                      <rect x="16.5" y="3.2" width="1.5" height="3.6" rx="0.7" fill="currentColor"></rect>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="p2-top-overlay">
+                  <div class="glass-circle-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                      <path d="M15 18l-6-6 6-6" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </div>
+                  <div class="glass-circle-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.7 8.4 3.5 5 6.8 5c1.9 0 3.6 1 5.2 2.7C13.6 6 15.3 5 17.2 5c3.3 0 5.1 3.4 4 6.3-1.7 4.5-9.2 9.2-9.2 9.2z" fill="#F97316"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p2-content">
+                <div class="p2-info">
+                  <div class="p2-title">Smash Burger Combo</div>
+                  <div class="p2-desc">Double smashed beef, cheddar, house sauce, brioche bun.</div>
+                </div>
+
+                <div class="p2-divider"></div>
+
+                <div class="p2-controls">
+                  <div class="p2-control-row">
+                    <div class="p2-label">Size</div>
+                    <div class="size-pills">
+                      <div class="size-pill">Regular</div>
+                      <div class="size-pill size-pill--active">Large</div>
+                    </div>
+                  </div>
+
+                  <div class="qty-row">
+                    <div class="p2-label">Quantity</div>
+                    <div class="qty-stepper">
+                      <span class="qty-btn">−</span>
+                      <span class="qty-val">1</span>
+                      <span class="qty-btn">+</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p2-bottom-bar">
+                <div class="p2-price-col">
+                  <span class="p2-price-label">Total</span>
+                  <span class="p2-price">$8.99</span>
+                </div>
+                <div class="p2-cta">Add to Cart</div>
+              </div>
+
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             PHONE 03 — ORDER CHECKOUT & TRACKING
+        ======================================================== -->
+        <div class="phone-wrap phone-wrap--right">
+          <div class="phone-frame">
+            <div class="phone-screen p3-screen">
+              <div class="dynamic-island"></div>
+
+              <div class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                    <rect x="0" y="6" width="2.2" height="4" rx="0.6"></rect>
+                    <rect x="3.5" y="4" width="2.2" height="6" rx="0.6"></rect>
+                    <rect x="7" y="2" width="2.2" height="8" rx="0.6"></rect>
+                    <rect x="10.5" y="0" width="2.2" height="10" rx="0.6"></rect>
+                  </svg>
+                  <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+                    <rect x="0.7" y="0.7" width="14.6" height="8.6" rx="2.3" stroke="currentColor" stroke-width="1.2"></rect>
+                    <rect x="2.5" y="2.5" width="11" height="5" rx="1" fill="currentColor"></rect>
+                    <rect x="16.5" y="3.2" width="1.5" height="3.6" rx="0.7" fill="currentColor"></rect>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="p3-header">
+                <div class="icon-circle-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18l-6-6 6-6" stroke="#171717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="p3-header-title">Order Tracking</div>
+                <div class="p3-header-spacer"></div>
+              </div>
+
+              <!-- Light grey minimalist street map with orange delivery route & pins -->
+              <div class="p3-map-card">
+                <svg width="100%" height="100%" viewBox="0 0 308 204" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="308" height="204" fill="#F5F5F4"></rect>
+                  <!-- Minimalist city blocks -->
+                  <rect x="18" y="18" width="64" height="44" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="100" y="16" width="88" height="46" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="206" y="18" width="82" height="56" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="18" y="80" width="54" height="54" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="92" y="82" width="96" height="48" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="206" y="92" width="82" height="42" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="20" y="150" width="76" height="40" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="114" y="148" width="84" height="42" rx="8" fill="#EAEAE7"></rect>
+                  <rect x="216" y="150" width="72" height="40" rx="8" fill="#EAEAE7"></rect>
+
+                  <!-- Street grid lines -->
+                  <path d="M0 71H308" stroke="#FFFFFF" stroke-width="6"></path>
+                  <path d="M0 140H308" stroke="#FFFFFF" stroke-width="5"></path>
+                  <path d="M84 0V204" stroke="#FFFFFF" stroke-width="6"></path>
+                  <path d="M196 0V204" stroke="#FFFFFF" stroke-width="6"></path>
+
+                  <!-- Clear orange delivery route -->
+                  <path d="M64 152L84 140V71H196V56L242 56" stroke="#F97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M196 71V56H242" stroke="#FDBA74" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <!-- Origin pin -->
+                  <circle cx="64" cy="152" r="9" fill="#171717"></circle>
+                  <circle cx="64" cy="152" r="3.5" fill="#FFFFFF"></circle>
+
+                  <!-- Active courier marker on route -->
+                  <circle cx="176" cy="71" r="13" fill="#F97316" fill-opacity="0.22"></circle>
+                  <circle cx="176" cy="71" r="7" fill="#F97316" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+                  <!-- Destination pin -->
+                  <path d="M242 29C234.8 29 229 34.8 229 42C229 50.6 242 62 242 62C242 62 255 50.6 255 42C255 34.8 249.2 29 242 29Z" fill="#F97316"></path>
+                  <circle cx="242" cy="42" r="4.5" fill="#FFFFFF"></circle>
+                </svg>
+              </div>
+
+              <div class="p3-body">
+                <!-- Vertical Progress Tracker -->
+                <div class="tracker-list">
+                  <div class="tracker-step">
+                    <div class="tracker-left">
+                      <div class="step-circle step-circle--done">
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                          <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </div>
+                      <div class="step-line"></div>
+                    </div>
+                    <div class="step-text-wrap">
+                      <span class="step-title">Order confirmed</span>
+                      <span class="step-sub">Completed</span>
+                    </div>
+                  </div>
+
+                  <div class="tracker-step">
+                    <div class="tracker-left">
+                      <div class="step-circle step-circle--done">
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                          <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </div>
+                      <div class="step-line"></div>
+                    </div>
+                    <div class="step-text-wrap">
+                      <span class="step-title">Preparing</span>
+                      <span class="step-sub">Completed</span>
+                    </div>
+                  </div>
+
+                  <div class="tracker-step">
+                    <div class="tracker-left">
+                      <div class="step-circle step-circle--active">
+                        <div class="step-active-dot"></div>
+                      </div>
+                    </div>
+                    <div class="step-text-wrap">
+                      <span class="step-title step-title--active">On the way</span>
+                      <span class="step-sub">Arriving in ~8 mins</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Courier Info Card -->
+                <div class="courier-card">
+                  <div class="courier-avatar">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                      <circle cx="18" cy="18" r="18" fill="#FFF7ED"></circle>
+                      <circle cx="18" cy="14" r="5.5" fill="#171717"></circle>
+                      <path d="M8.5 31C9.5 25.5 13.3 22.5 18 22.5C22.7 22.5 26.5 25.5 27.5 31" fill="#F97316"></path>
+                    </svg>
+                  </div>
+                  <div class="courier-info">
+                    <span class="courier-text">Your courier is nearby</span>
+                    <span class="courier-eta">Live GPS updates active</span>
+                  </div>
+                </div>
+
+                <!-- Primary CTA -->
+                <div class="p3-cta">Track Live</div>
+              </div>
+
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+
+  <nav class="demo-bar" aria-label="Portfolio demo information">
+    <a href="../../work.html">← Mahfuj Visuals</a>
+    <span>AI-driven UI/UX creation · Human-directed &amp; polished</span>
+  </nav>
+  <script>
+    (function () {
+      var board = document.querySelector('.board');
+      function fit() {
+        var availableHeight = Math.max(240, window.innerHeight - 64);
+        var scale = Math.min(window.innerWidth / 1920, availableHeight / 1080);
+        board.style.transform = 'scale(' + scale + ')';
+        board.style.left = ((window.innerWidth - 1920 * scale) / 2) + 'px';
+        board.style.top = ((availableHeight - 1080 * scale) / 2) + 'px';
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+</body></html>
