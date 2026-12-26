@@ -65,6 +65,13 @@
       out.work.forEach(function (w) { have[w.id] = true; });
       var fresh = window.DEFAULT_CONTENT.work.filter(function (w) { return /^(site-|mv-)/.test(w.id) && !have[w.id]; });
       if (fresh.length) out.work = fresh.concat(out.work);
+      // NIVEA board fix (2026-12-26): saved content gains the proper
+      // Before/After board so the main design is never slider-cropped.
+      var defNivea = window.DEFAULT_CONTENT.work.filter(function (w) { return w.id === "work-001"; })[0];
+      if (defNivea) out.work = out.work.map(function (w) {
+        if (w.id !== "work-001") return w;
+        return Object.assign({}, w, { title: defNivea.title, description: defNivea.description, beforeImage: defNivea.beforeImage, boardImage: defNivea.boardImage, showTag: true });
+      });
       if ((saved.version || 0) < 3) {
         var defWork = {};
         window.DEFAULT_CONTENT.work.forEach(function (w) { defWork[w.id] = w; });
