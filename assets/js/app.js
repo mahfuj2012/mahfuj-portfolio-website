@@ -315,6 +315,20 @@
     } else {
       media.innerHTML = '<img class="main" src="' + window.SiteRender.esc(w.image) + '" alt="' + window.SiteRender.esc(w.title) + '">';
     }
+    if (w.gallery && w.gallery.length > 1) {
+      var gal = '<div class="viewer-gallery"><h4>More ads of this product — scroll down ↓</h4>';
+      w.gallery.slice(1).forEach(function (g, gi) {
+        gal += '<figure><figcaption>Ad ' + (gi + 2) + ' of ' + w.gallery.length + (g.title ? ' — ' + window.SiteRender.esc(g.title) : '') + '</figcaption>';
+        if (g.type === "video") {
+          gal += '<video controls muted loop playsinline preload="metadata"' + (g.poster ? ' poster="' + window.SiteRender.esc(g.poster) + '"' : '') + ' src="' + window.SiteRender.esc(g.src) + '"></video>';
+        } else {
+          gal += '<img src="' + window.SiteRender.esc(g.src) + '" alt="' + window.SiteRender.esc(g.title || w.title) + '" loading="lazy">';
+        }
+        gal += '</figure>';
+      });
+      gal += '</div>';
+      media.innerHTML += gal;
+    }
     document.getElementById("vTitle").textContent = w.title;
     document.getElementById("vDesc").textContent = w.description;
     var linkBox = document.getElementById("vLink");

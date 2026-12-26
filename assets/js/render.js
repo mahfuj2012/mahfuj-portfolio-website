@@ -174,8 +174,9 @@
       '<span class="work-thumb" style="display:block">' +
       (w.concept ? '<span class="badge">CONCEPT SAMPLE</span>' : "") +
       (w.link ? '<span class="badge live-b">● LIVE WEBSITE</span>' : "") +
-      (splitVideo ? '<span class="badge play-b">BEFORE → AFTER ▶</span>' : (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "")) +
-      (w.boardImage ? '<span class="badge play-b">BEFORE → AFTER</span>' : "") +
+      (splitVideo ? '<span class="badge play-b">BEFORE → AFTER ▶' + (w.gallery && w.gallery.length > 1 ? ' • ' + w.gallery.length + ' ADS' : '') + '</span>' : (w.video ? '<span class="badge play-b">▶ VIDEO</span>' : "")) +
+      (w.boardImage ? '<span class="badge play-b">BEFORE → AFTER' + (w.gallery && w.gallery.length > 1 ? ' • ' + w.gallery.length + ' ADS' : '') + '</span>' : "") +
+      (!w.video && !w.boardImage && w.gallery && w.gallery.length > 1 ? '<span class="badge play-b">' + w.gallery.length + ' DESIGNS</span>' : "") +
       thumb + '<span class="zoom">🔍</span></span>' +
       '<span class="work-body" style="display:block"><h3>' + esc(w.title) + "</h3><p>" + esc(w.description) + "</p>" +
       '<span class="work-meta">' +
